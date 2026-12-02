@@ -207,7 +207,7 @@ class ReportTests(unittest.TestCase):
 
     def test_write_outputs_have_fixed_names(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as directory:
-            outputs = write_reports(self.report(), directory)
+            outputs = write_reports(self.report(), directory, allow_tracked_output=True)
             self.assertEqual(set(outputs), {"json", "html", "csv", "markdown"})
             self.assertEqual(json.loads(outputs["json"].read_text(encoding="utf-8")), self.report())
             self.assertEqual({path.name for path in outputs.values()}, {"report.json", "report.html", "findings.csv", "report.md"})

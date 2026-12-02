@@ -6,3 +6,4 @@
 *.py text eol=lf
 *.json text eol=lf
 *.md text eol=lf
+fixtures/public-shaped/LICENSE-Apache-2.0.txt text eol=lf

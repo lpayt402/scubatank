@@ -31,7 +31,7 @@ On first run, the script creates `.venv`, installs the hash-locked Python packag
 .\scripts\Demo.ps1 -SkipBootstrap
 ```
 
-The demo uses synthetic evidence. It writes `report.html`, `report.json`, `findings.csv`, and `report.md` to `.build/demo/reports`, with the bundle and assessment beside that directory. The supplied fixture produces six Fail, one Pass, and five Unknown decisions, grouped into four suggested actions. These are fixture results, not results from a live organization. Check the generated files and open the HTML report with:
+The demo uses synthetic evidence. It writes `report.html`, `report.json`, `findings.csv`, and `report.md` to `.build/demo/reports`, with the bundle and assessment beside that directory. The supplied fixture demonstrates the six implemented correlations alongside blocked and Unknown paths, grouped into suggested actions. These are fixture results, not results from a live organization. Check the generated files and open the HTML report with:
 
 ```powershell
 Get-ChildItem .build\demo\reports
@@ -62,17 +62,25 @@ Get-ChildItem .\private-output\reports
 Invoke-Item .\private-output\reports\report.html
 ```
 
-`Demo.ps1` performs setup. For a separate setup step, run `.\scripts\Bootstrap.ps1` before these commands. Import and assessment use local files and make no network requests. By default, evidence is evaluated against the current time with a 24-hour maximum age; missing, stale, conflicting, or out-of-scope evidence remains Unknown. A password-reset path does not establish MFA bypass, and one Conditional Access exclusion does not establish an effective bypass. For the equivalent Python CLI, use `.\.venv\Scripts\python.exe -m scubatank --help` on Windows after setup, or `.venv/bin/python` on Linux after installing locked dependencies. The Python/OPA core is exercised in Ubuntu 24.04 CI; this does not establish support for live collection on Linux. macOS is untested.
+`Demo.ps1` performs setup. For a separate setup step, run `.\scripts\Bootstrap.ps1` before these commands. Import, assessment and reporting use local files and make no network requests. The assessment command prints the `max_age_hours` value used. By default, evidence is evaluated against the current time with a 168-hour maximum age; missing, stale, conflicting, or out-of-scope evidence remains Unknown. A password-reset path does not establish MFA bypass, and one Conditional Access exclusion does not establish an effective bypass. For the equivalent Python CLI, use `.\.venv\Scripts\python.exe -m scubatank --help` on Windows after setup, or `.venv/bin/python` on Linux after installing locked dependencies. The Python/OPA core is exercised in Ubuntu 24.04 CI; this does not establish support for live collection on Linux. macOS is untested.
+
+Outputs must be ignored by Git in this repository. Use `.build/` for synthetic work and `private-output/` for authorized private results. `--allow-tracked-output` (PowerShell `-AllowTrackedOutput`) explicitly overrides this check; symbolic links and junctions remain refused. POSIX output files use mode `0600`.
+
+For a report with IDs and source hashes but no raw previews, native properties or free-text descriptions, use `python -m scubatank report --assessment .build/assessment.json --output-dir .build/share --share-safe` (PowerShell `Export-ScubaTankReport -ShareSafe`). IDs and hashes can still identify an environment; review the output before sharing it.
+
+Tier-zero flags remain upstream properties. `python -m scubatank draft-supplemental --bundle .build/bundle.json --output .build/supplemental.json` writes unconfirmed `ad_control_plane` proposals. Review each group before adding a dated confirmed operator fact. Proposals supply no facts and leave the corresponding assessment Unknown.
+
+The explicit stdlib-only `python tools/fetch_sample_data.py` downloads the pinned public examples and verifies their licenses and hashes into ignored `.build/sample-data`. Import, assessment and report commands never invoke it. `tools/sharphound_to_unified_graph.py` converts saved SharpHound v6 and AzureHound JSON offline; its output is labelled “approximate, not native BloodHound” and does not establish native permission semantics. See [saved graph export](docs/collect-bloodhound-export.md) and [import formats](docs/import-formats.md).
 
 ## Tests
 
-After running `Demo.ps1` or `Bootstrap.ps1` for the locked Python dependencies and OPA, install the pinned Pester 5.7.1 test dependency. Then run the checks for the installed PowerShell shells and Python environment:
+After running `Demo.ps1` or `Bootstrap.ps1` for the locked Python dependencies and OPA, install the pinned Pester 5.7.1 test dependency and the pytest test dependency recorded in CI. Then run the checks for the installed PowerShell shells and Python environment:
 
 ```powershell
 .\scripts\Install-TestTools.ps1
 powershell.exe -NoProfile -File scripts\Test.ps1
 pwsh.exe -NoProfile -File scripts\Test.ps1
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -v
+python -m pytest -q
 .\.venv\Scripts\python.exe tools\catalog.py
 ```
 

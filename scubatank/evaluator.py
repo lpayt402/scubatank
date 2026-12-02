@@ -3,7 +3,7 @@
 No ACL interpretation, credential operations, policy simulation or live calls.
 Final exposure conjunctions and result states are evaluated by OPA.
 """
-from collections import deque
+from collections import defaultdict, deque
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -28,11 +28,32 @@ def timestamp(value):
 class Join:
     def __init__(self, bundle, as_of, max_age_hours):
         self.bundle = bundle
-        self.entities = {e["id"]: e for e in bundle["entities"]}
+        # Imported unsupported or out-of-forest nodes remain in the evidence
+        # ledger, but cannot supply any fact, identity link or traversal here.
+        self.entities = {e["id"]: e for e in bundle["entities"]
+                         if e.get("properties", {}).get("correlation_excluded") is not True}
         self.sources = {s["source_id"]: s for s in bundle["sources"]}
-        self.edges = sorted(bundle["edges"], key=lambda e: e["id"])
-        self.links = bundle["identity_links"]
-        self.facts = bundle["facts"]
+        self.edges = sorted((e for e in bundle["edges"]
+                             if e["source_id"] in self.entities and e["target_id"] in self.entities),
+                            key=lambda e: e["id"])
+        self.edges_by_source = defaultdict(list)
+        for edge in self.edges:
+            self.edges_by_source[edge["source_id"]].append(edge)
+        self.links = [link for link in bundle["identity_links"]
+                      if link["ad_entity_id"] in self.entities and link["cloud_entity_id"] in self.entities]
+        self.links_by_ad = defaultdict(list)
+        self.links_by_cloud = defaultdict(list)
+        for link in self.links:
+            self.links_by_ad[link["ad_entity_id"]].append(link)
+            self.links_by_cloud[link["cloud_entity_id"]].append(link)
+        self.facts = [f for f in bundle["facts"] if f["subject_id"] in self.entities]
+        self.facts_by_subject_predicate = defaultdict(list)
+        for fact in self.facts:
+            self.facts_by_subject_predicate[(fact["subject_id"], fact["predicate"])].append(fact)
+        self.issues_by_entity = defaultdict(list)
+        for issue in bundle.get("issues", []):
+            for entity_id in issue.get("entity_ids", []):
+                self.issues_by_entity[entity_id].append(issue)
         self.as_of = timestamp(as_of)
         self.max_age_hours = max_age_hours
 
@@ -87,8 +108,8 @@ class Join:
         if eid in self.entities:
             c["entity_ids"] = sorted(set(c["entity_ids"]) | {eid})
             self.refs(c, self.entities[eid]["evidence_refs"], (eid,))
-            for issue in self.bundle.get("issues",[]):
-                if issue["code"] in ("EntityConflict","IdentityConflict") and eid in issue.get("entity_ids",[]):
+            for issue in self.issues_by_entity.get(eid, ()):
+                if issue["code"] in ("EntityConflict","IdentityConflict"):
                     c["integrity_gaps"].append("Conflicting identity evidence: " + eid)
 
     def check(self, c, name, value, gap):
@@ -97,7 +118,7 @@ class Join:
             c["gaps"].append(gap)
 
     def fact(self, c, subject, predicate):
-        found = [f for f in self.facts if f["subject_id"] == subject and f["predicate"] == predicate]
+        found = self.facts_by_subject_predicate.get((subject, predicate), ())
         for item in found:
             self.refs(c, item["evidence_refs"], (subject,))
         if predicate == "active_privileged_role":
@@ -146,6 +167,8 @@ class Join:
         if source["kind"].startswith("Cloud") and target["kind"].startswith("Cloud") and source["boundary_id"] != target["boundary_id"]:
             c["integrity_gaps"].append("Cross-tenant authority is outside this rule's supported semantics")
         props=edge.get("properties",{})
+        if "denied" not in props or "preconditions" not in props:
+            c["integrity_gaps"].append("Relationship qualifiers not available: " + edge["id"])
         if "denied" in props and (type(props["denied"]) is not bool or props["denied"] is True):
             c["integrity_gaps"].append("Relationship carries a denied or invalid qualifier: " + edge["id"])
         preconditions=props.get("preconditions",{})
@@ -154,7 +177,7 @@ class Join:
         return True
 
     def cloud_link(self, c, ad_id, cloud_kind):
-        links = [l for l in self.links if l["ad_entity_id"] == ad_id]
+        links = self.links_by_ad.get(ad_id, ())
         cloud_ids = {l["cloud_entity_id"] for l in links}
         if len(cloud_ids) != 1 or any(l.get("conflict") or l.get("method") != "established_id_link" for l in links):
             self.check(c, "identity_link", None, "An unambiguous established synchronized identity link is required")
@@ -172,7 +195,7 @@ class Join:
         for link in links:
             self.refs(c, link["evidence_refs"], (ad_id, cloud_id))
         # One cloud identity cannot be established against multiple AD objects.
-        if any(l["cloud_entity_id"] == cloud_id and l["ad_entity_id"] != ad_id for l in self.links):
+        if any(l["ad_entity_id"] != ad_id for l in self.links_by_cloud.get(cloud_id, ())):
             c["integrity_gaps"].append("Multiple AD objects claim this cloud identity")
         self.check(c, "identity_link", True, "")
         return cloud_id
@@ -191,22 +214,46 @@ class Join:
         self.boolean(c, cloud_id, "password_flow_applicable")
 
     def memberships(self, start):
-        queue = deque([(start, [])]); seen = {start}
+        """One shortest route per reachable group, with counts of shortest routes.
+
+        Only same-forest typed membership participates. BFS counts equal-depth
+        alternatives without enumerating exponentially many paths or cyclic walks.
+        """
+        origin = self.entities.get(start)
+        if not origin or origin["kind"] not in ("ADUser", "ADGroup"):
+            return []
+        queue = deque([start])
+        distance, routes, paths = {start: 0}, {start: 1}, {start: []}
         while queue:
-            node, path = queue.popleft()
-            for edge in self.edges:
-                if edge["source_id"] != node or edge["type"] != "MemberOf" or edge.get("semantics") != "upstream-derived":
+            node = queue.popleft()
+            if distance[node] >= MAX_PATH_DEPTH:
+                continue
+            for edge in self.edges_by_source.get(node, ()):
+                if edge["type"] != "MemberOf" or edge.get("semantics") != "upstream-derived":
                     continue
                 target = edge["target_id"]
-                if target in seen or len(path) >= MAX_PATH_DEPTH:
+                entity = self.entities[target]
+                if entity["kind"] != "ADGroup" or entity["boundary_id"] != origin["boundary_id"]:
                     continue
-                seen.add(target)
-                next_path = path + [edge]
-                yield target, next_path
-                queue.append((target, next_path))
+                next_distance = distance[node] + 1
+                if target not in distance:
+                    distance[target] = next_distance
+                    routes[target] = routes[node]
+                    paths[target] = paths[node] + [edge]
+                    queue.append(target)
+                elif distance[target] == next_distance:
+                    routes[target] += routes[node]
+        return [(target, paths[target], routes[target]) for target in distance if target != start]
 
 
-def prepare_candidates(bundle, *, as_of, max_age_hours=24):
+class Candidates(list):
+    """Bounded detailed candidates plus explicit Unknown overflow summaries."""
+    def __init__(self, values=(), issues=()):
+        super().__init__(values)
+        self.issues = list(issues)
+
+
+def prepare_candidates(bundle, *, as_of, max_age_hours=168):
     if not 0 < max_age_hours <= 24 * 365:
         raise ValueError("max_age_hours must be positive and at most one year")
     join = Join(bundle, as_of, max_age_hours)
@@ -226,28 +273,48 @@ def prepare_candidates(bundle, *, as_of, max_age_hours=24):
         c["limitations"].append("Password-reset authority is not MFA bypass or proof of a successful cloud sign-in.")
         candidates.append(c)
 
-    # Transitive membership is bounded to the same AD forest; no trust or service nesting inference.
-    for link in sorted(join.links, key=lambda l:l["id"]):
-        ad = join.entities.get(link["ad_entity_id"])
-        if not ad or ad["kind"] != "ADUser":
+    # One result per linked AD user; several groups/routes must not multiply
+    # the user's dual-standing-authority finding. isTierZero alone is a proposal.
+    for ad_id in sorted(identifier for identifier, entity in join.entities.items() if entity["kind"] == "ADUser"):
+        ad = join.entities[ad_id]
+        if ad["kind"] != "ADUser":
             continue
-        paths = list(join.memberships(ad["id"]))
-        targets = [(group,path) for group,path in paths if any(f["subject_id"]==group and f["predicate"]=="ad_control_plane" for f in join.facts)]
-        if not targets:
-            targets = [(None,[])]
-        for group,path in targets:
-            c = join.new(RULES[1],(ad["id"],),path)
-            cloud = join.cloud_link(c,ad["id"],"CloudUser")
-            for member in path:
-                join.check(c,"membership_"+member["id"],join.edge(c,member,"MemberOf",("ADUser","ADGroup"),("ADGroup",)),"Supported AD membership required")
-            join.check(c,"membership_path",True if path else None,"Resolved effective control-plane group membership required")
-            join.boolean(c,group,"ad_control_plane")
-            join.boolean(c,ad["id"],"enabled","ad_account_enabled")
-            join.boolean(c,cloud,"enabled","cloud_account_enabled")
-            join.boolean(c,cloud,"active_privileged_role")
-            c["context"]["tier_separation_required"] = join.fact(c,cloud,"tier_separation_required")
-            c["limitations"].append("Dual standing authority is evidenced configuration, not evidence of compromise. Eligible roles alone do not establish this predicate.")
-            candidates.append(c)
+        targets = [(group, path, count) for group, path, count in join.memberships(ad_id)
+                   if (group, "ad_control_plane") in join.facts_by_subject_predicate
+                   or join.entities[group].get("properties", {}).get("isTierZero") is True]
+        positive, unresolved = [], []
+        for target in targets:
+            values = [f["value"] for f in join.facts_by_subject_predicate.get((target[0], "ad_control_plane"), ())]
+            if values and all(value is True for value in values):
+                positive.append(target)
+            elif not values or not all(value is False for value in values):
+                unresolved.append(target)
+        # A disproved group cannot hide an unconfirmed proposal for this user.
+        selected = positive or unresolved or targets
+        selected.sort(key=lambda item: (len(item[1]), tuple(edge["id"] for edge in item[1]), item[0]))
+        group, path, _ = selected[0] if selected else (None, [], 0)
+        other_path_count = max(0, sum(item[2] for item in selected) - 1)
+        c = join.new(RULES[1], (ad_id,), path)
+        cloud = join.cloud_link(c, ad_id, "CloudUser")
+        for member in path:
+            join.check(c, "membership_" + member["id"],
+                       join.edge(c, member, "MemberOf", ("ADUser", "ADGroup"), ("ADGroup",)),
+                       "Supported AD membership required")
+        join.check(c, "membership_path", True if path else None,
+                   "Resolved effective control-plane group membership required")
+        join.boolean(c, group, "ad_control_plane")
+        join.boolean(c, ad_id, "enabled", "ad_account_enabled")
+        join.boolean(c, cloud, "enabled", "cloud_account_enabled")
+        join.boolean(c, cloud, "active_privileged_role")
+        c["context"]["tier_separation_required"] = join.fact(c, cloud, "tier_separation_required")
+        c["context"]["shortest_path_edge_ids"] = [edge["id"] for edge in path]
+        c["context"]["other_path_count"] = other_path_count
+        c["context"]["path_count_scope"] = "additional shortest routes to selected control-plane groups within 12 edges"
+        c["limitations"].extend([
+            "Dual standing authority is evidenced configuration, not evidence of compromise. Eligible roles alone do not establish this predicate.",
+            "Additional shortest control-plane membership routes: " + str(other_path_count)
+            + ". The count covers shortest routes to the selected control-plane groups within 12 edges; longer routes and cyclic walks are not enumerated."])
+        candidates.append(c)
 
     for edge in join.edges:
         if edge["type"] != "AdminTo":
@@ -259,10 +326,10 @@ def prepare_candidates(bundle, *, as_of, max_age_hours=24):
         join.boolean(c,host,"sync_host_confirmed")
         tenant = join.fact(c,host,"sync_tenant_id")
         # A host inventory record must identify a tenant included in the imported cloud evidence.
-        tenants = {e["boundary_id"] for e in bundle["entities"] if e["kind"].startswith("Cloud")}
+        tenants = {e["boundary_id"] for e in join.entities.values() if e["kind"].startswith("Cloud")}
         join.check(c,"tenant_link",True if isinstance(tenant,str) and tenant in tenants else None,"Confirmed synchronization deployment and assessed tenant linkage required")
         if tenant in tenants:
-            for cloud_entity in bundle["entities"]:
+            for cloud_entity in join.entities.values():
                 if cloud_entity["kind"].startswith("Cloud") and cloud_entity["boundary_id"]==tenant:
                     join.refs(c,cloud_entity["evidence_refs"],(cloud_entity["id"],))
         c["context"]["tenant_id"] = tenant
@@ -323,7 +390,7 @@ def prepare_candidates(bundle, *, as_of, max_age_hours=24):
         base = join.new(RULES[5],(ad,actor),(edge,))
         join.check(base,"reset_authority",join.edge(base,edge,"ForceChangePassword",("ADUser","ADGroup"),("ADUser",)),"Supported source-account control required")
         cloud = join.cloud_link(base,ad,"CloudUser")
-        owners = [e for e in join.edges if e["source_id"]==cloud and e["type"]=="AZOwns"]
+        owners = [e for e in join.edges_by_source.get(cloud, ()) if e["type"]=="AZOwns"]
         if not owners:
             owners = [None]
         for owner in owners:
@@ -351,11 +418,28 @@ def prepare_candidates(bundle, *, as_of, max_age_hours=24):
             c["checks"] = {"reset_authority" if rule==RULES[0] else "source_path":None}
             c["gaps"] = ["No supported, scoped path evidence for this rule; absence of an edge does not establish a Pass."]
             candidates.append(c)
-    if len(candidates) > MAX_CANDIDATES:
-        raise ValueError("Assessment exceeds the bounded 5000-candidate limit; narrow the exported graph")
     for c in candidates:
         for key in ("gaps","integrity_gaps","limitations","entity_ids","edge_ids","evidence_refs"):
             c[key] = sorted(set(c[key]))
         key = json.dumps([c["rule_id"],c["entity_ids"],c["edge_ids"]],sort_keys=True)
         c["candidate_id"] = hashlib.sha256(key.encode()).hexdigest()[:24]
-    return sorted(candidates,key=lambda c:(c["rule_id"],c["candidate_id"]))
+    ordered = sorted(candidates, key=lambda c: (c["rule_id"], c["candidate_id"]))
+    if len(ordered) <= MAX_CANDIDATES:
+        return Candidates(ordered)
+    retained, omitted = ordered[:MAX_CANDIDATES], ordered[MAX_CANDIDATES:]
+    counts = defaultdict(int)
+    for candidate in omitted:
+        counts[candidate["rule_id"]] += 1
+    message = ("CandidateLimitExceeded: retained the first " + str(MAX_CANDIDATES)
+               + " detailed candidates; " + str(len(omitted))
+               + " remaining candidates are Unknown and summarized by rule. Narrow the export for individual decisions.")
+    for rule, count in sorted(counts.items()):
+        summary = join.new(rule)
+        summary["checks"] = {"candidate_limit": None}
+        summary["gaps"] = [message]
+        summary["context"] = {"omitted_candidate_count": count}
+        summary["limitations"] = [str(count) + " omitted candidates for " + rule + " remain Unknown."]
+        summary["candidate_id"] = hashlib.sha256(("candidate-limit:" + rule).encode()).hexdigest()[:24]
+        retained.append(summary)
+    return Candidates(retained, issues=[{"code": "CandidateLimitExceeded", "message": message,
+                                        "omitted_candidate_count": len(omitted), "counts_by_rule": dict(counts)}])

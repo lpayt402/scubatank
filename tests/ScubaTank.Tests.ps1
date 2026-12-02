@@ -28,7 +28,8 @@ Describe 'ScubaTank catalog and planning interface' {
     }
     It 'exports planning and offline assessment workflows' {
         $names = @(Get-Command -Module ScubaTank | Select-Object -ExpandProperty Name)
-        $names.Count | Should -Be 8
+        $names.Count | Should -Be 9
+        $names | Should -Contain 'New-ScubaTankManifest'
         $names | Should -Contain 'Get-ScubaTankPlan'
         $names | Should -Contain 'Get-ScubaTankProvider'
         $names | Should -Contain 'Get-ScubaTankCheck'

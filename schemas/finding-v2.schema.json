@@ -5,6 +5,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "run_id", "rule_version", "framework_versions", "adapter_versions", "source_versions", "finding_id", "check_id", "status", "severity", "confidence", "coverage", "message", "evidence_refs", "affected_entity_ids", "missing_evidence", "mappings", "cause_id", "paths", "remediation", "limitations"],
   "properties": {
+    "omitted_candidate_count": {"type": "integer", "minimum": 1},
     "schema_version": {"const": "0.2.0"},
     "run_id": {"$ref": "#/$defs/id"},
     "rule_version": {"$ref": "#/$defs/text"},
@@ -64,7 +65,9 @@
       "properties": {
         "path_id": {"$ref": "#/$defs/id"}, "entity_ids": {"$ref": "#/$defs/ids"},
         "edge_ids": {"$ref": "#/$defs/ids"}, "evidence_refs": {"$ref": "#/$defs/evidenceRefs"},
-        "claim": {"$ref": "#/$defs/text"}, "limitations": {"$ref": "#/$defs/texts"}
+        "claim": {"$ref": "#/$defs/text"}, "limitations": {"$ref": "#/$defs/texts"},
+        "other_path_count": {"type": "integer", "minimum": 0},
+        "path_count_scope": {"enum": ["additional shortest routes to selected control-plane groups within 12 edges"]}
       }
     },
     "action": {

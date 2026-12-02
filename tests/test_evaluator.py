@@ -22,7 +22,7 @@ def bundle():
         "entities": [{"id": AD, "kind": "ADUser", "boundary_id": "forest-a", "native_id": "user-a", "label": "A", "properties": {}, "evidence_refs": ["graph#/nodes/1"]},
             {"id": CLOUD, "kind": "CloudUser", "boundary_id": "tenant-a", "native_id": "user-a", "label": "A", "properties": {}, "evidence_refs": ["graph#/nodes/2"]},
             {"id": ACTOR, "kind": "ADGroup", "boundary_id": "forest-a", "native_id": "helpdesk", "label": "Help desk", "properties": {}, "evidence_refs": ["graph#/nodes/3"]}],
-        "edges": [{"id": "reset", "source_id": ACTOR, "target_id": AD, "type": "ForceChangePassword", "semantics": "upstream-derived", "evidence_refs": ["graph#/edges/0"]}],
+        "edges": [{"id": "reset", "source_id": ACTOR, "target_id": AD, "type": "ForceChangePassword", "semantics": "upstream-derived", "properties": {"denied": False, "preconditions": {}}, "evidence_refs": ["graph#/edges/0"]}],
         "identity_links": [{"id": "link", "ad_entity_id": AD, "cloud_entity_id": CLOUD, "method": "established_id_link", "conflict": False, "evidence_refs": ["graph#/links/0"]}],
         "facts": [], "issues": [], "coverage": [], "upstream_findings": [],
         "observations": [],

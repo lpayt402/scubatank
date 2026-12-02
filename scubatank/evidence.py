@@ -4,6 +4,8 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import os
+import stat
 from pathlib import Path, PureWindowsPath
 from typing import Any
 
@@ -12,7 +14,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 16 * 1024 * 1024
 MAX_DEPTH = 64
-MAX_VALUES = 200_000
+MAX_VALUES = 1_000_000
 
 
 class EvidenceError(ValueError):
@@ -41,7 +43,52 @@ def local_path(path: str | Path) -> Path:
     scheme = re.match(r'^([A-Za-z][A-Za-z0-9+.-]*):', text)
     if scheme and len(scheme.group(1)) != 1:
         raise EvidenceError('InvalidInput: evidence paths must use a local filesystem; URIs are forbidden')
-    return Path(path)
+    candidate = Path(path)
+    if '..' in candidate.parts or '..' in windows.parts:
+        raise EvidenceError('InvalidInput: local evidence paths cannot contain parent traversal')
+    # Check the original path and ancestors before resolve/stat/read can follow a
+    # junction or symbolic link to a share. Evidence paths never need links.
+    absolute = candidate.absolute()
+    if os.name == 'nt' and absolute.drive:
+        import ctypes
+        if ctypes.windll.kernel32.GetDriveTypeW(absolute.drive + '\\') == 4:
+            raise EvidenceError('InvalidInput: evidence paths must use a local filesystem; mapped network drives are forbidden')
+    for part in reversed((absolute, *absolute.parents)):
+        try:
+            info = part.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0x400):
+            raise EvidenceError('InvalidInput: local evidence paths cannot traverse symbolic links or reparse points')
+    return candidate
+
+
+class _BoundedDecoder(json.JSONDecoder):
+    """Count values as the decoder consumes them, before building full containers."""
+
+    def __init__(self):
+        super().__init__(object_pairs_hook=_pairs, parse_constant=_invalid_constant)
+        self._scalar_scan = self.scan_once
+        self.scan_once = self._scan
+        self._count = 0
+        self._depth = 0
+
+    def _scan(self, text, index):
+        self._count += 1
+        if self._count > MAX_VALUES:
+            raise EvidenceError('InvalidInput: JSON value/record limit exceeded')
+        if self._depth > MAX_DEPTH:
+            raise EvidenceError('InvalidInput: JSON depth limit exceeded')
+        self._depth += 1
+        try:
+            if index < len(text) and text[index] == '{':
+                return json.decoder.JSONObject((text, index + 1), self.strict, self._scan,
+                                               None, _pairs, self.memo)
+            if index < len(text) and text[index] == '[':
+                return json.decoder.JSONArray((text, index + 1), self._scan)
+            return self._scalar_scan(text, index)
+        finally:
+            self._depth -= 1
 
 
 def read_json_with_hash(path: str | Path, *, max_bytes: int = MAX_BYTES) -> tuple[Any, str]:
@@ -53,22 +100,9 @@ def read_json_with_hash(path: str | Path, *, max_bytes: int = MAX_BYTES) -> tupl
         raw = path.read_bytes()
         if len(raw) > max_bytes:
             raise EvidenceError('InvalidInput: file exceeds size limit')
-        value = json.loads(raw.decode('utf-8-sig'), object_pairs_hook=_pairs, parse_constant=_invalid_constant)
+        value = _BoundedDecoder().decode(raw.decode('utf-8-sig'))
     except (OSError, UnicodeError, json.JSONDecodeError, RecursionError) as exc:
         raise EvidenceError(f'InvalidInput: invalid JSON in {path.name}: {exc}') from exc
-    pending = [(value, 0)]
-    count = 0
-    while pending:
-        current, depth = pending.pop()
-        count += 1
-        if depth > MAX_DEPTH:
-            raise EvidenceError('InvalidInput: JSON depth limit exceeded')
-        if count > MAX_VALUES:
-            raise EvidenceError('InvalidInput: JSON value/record limit exceeded')
-        if isinstance(current, dict):
-            pending.extend((child, depth + 1) for child in current.values())
-        elif isinstance(current, list):
-            pending.extend((child, depth + 1) for child in current)
     return value, hashlib.sha256(raw).hexdigest()
 
 
@@ -78,7 +112,7 @@ def read_json(path: str | Path, *, max_bytes: int = MAX_BYTES) -> Any:
 
 
 def confined_path(root: Path, relative: str) -> Path:
-    """Resolve a manifest path inside its evidence directory, including symlinks."""
+    """Resolve a manifest path inside its local directory, refusing link traversal."""
     if not isinstance(relative, str) or not relative or '\x00' in relative:
         raise EvidenceError('InvalidInput: invalid evidence path')
     windows = PureWindowsPath(relative)
@@ -88,7 +122,7 @@ def confined_path(root: Path, relative: str) -> Path:
     if any(part in ('', '.', '..') for part in parts):
         raise EvidenceError('InvalidInput: evidence path traversal is forbidden')
     root = local_path(root).resolve()
-    path = root.joinpath(*parts).resolve()
+    path = local_path(root.joinpath(*parts)).resolve()
     if not path.is_relative_to(root) or not path.is_file():
         raise EvidenceError('InvalidInput: evidence path is outside the root or missing')
     return path

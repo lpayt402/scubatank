@@ -1,0 +1,32 @@
+ScubaTank public-shaped test input NOTICE
+
+Source: SpecterOps/BloodHound-Docs, docs/assets/sample-data/ad_sampledata.zip
+Pinned commit: 4fb3cddc74b3912e69eaf2820c9769cd757bdff4
+Official immutable source:
+https://raw.githubusercontent.com/SpecterOps/BloodHound-Docs/4fb3cddc74b3912e69eaf2820c9769cd757bdff4/docs/assets/sample-data/ad_sampledata.zip
+Archive SHA-256: d32eb854bfaa1610078681c508a0ff7f2567f089eb9de00429a1cc951bf0b96e
+License: Apache-2.0. See LICENSE-Apache-2.0.txt (upstream LICENSE at the same commit).
+License SHA-256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+Provenance: upstream docs/snippets/sample-data.mdx identifies this as official
+SharpHound-generated public AD sample data spanning three collected domains.
+
+Changed by ScubaTank on 2026-12-02 for bounded offline tests. This is an
+approximate direct-observation conversion, not native BloodHound graph output.
+No effective ACL, trust, or attack-path semantics have been derived.
+
+Trimming recipe: for each users/groups/computers/domains JSON member in archive
+order, retain the first 8/12/3/1 records respectively. Retain only domain,
+domainsid, name, and enabled properties, plus original stable ObjectIdentifier,
+Members, Aces, and PrimaryGroupSID. Run tools/sharphound_to_unified_graph.py's
+convert(..., input_format='sharphound-v6'). Remove reference-only stub nodes and
+edges whose endpoints are no longer present. Preserve native direct ACE labels,
+mark every edge approximate, and record the archive hash in conversion metadata.
+Free-text descriptions and other source prose were removed. The resulting file
+has 69 nodes and 190 direct observations.
+
+The original ZIP is not committed. Downloading requires the explicit
+python tools/fetch_sample_data.py command; import, assess, report, and tests do
+not download samples. This fixture does not establish source-version support
+or live-environment validation. GHOST.CORP, PHANTOM.CORP, and WRAITH.CORP are the
+upstream public sample domains; isolation tests intentionally exclude the other
+domains when one domain is declared as the assessment boundary.

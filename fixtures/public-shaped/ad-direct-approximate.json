@@ -1,0 +1,3541 @@
+{
+  "conversion": {
+    "format": "sharphound-v6",
+    "issues": [],
+    "label": "approximate, not native BloodHound",
+    "semantics": "direct collector observations; no effective permission derivation",
+    "source_sha256": [
+      "d32eb854bfaa1610078681c508a0ff7f2567f089eb9de00429a1cc951bf0b96e"
+    ],
+    "trimmed_public_fixture": true
+  },
+  "data": {
+    "edges": [
+      {
+        "id": "direct-d58f635431318349c0b2adb6",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "PHANTOM.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-1103"
+      },
+      {
+        "id": "direct-29115d8f8988ab4acc56252c",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-1103"
+      },
+      {
+        "id": "direct-fa2d31b9e930ec26d0629bb9",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "PHANTOM.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2174"
+      },
+      {
+        "id": "direct-9cbe03cfec959fb8004cd373",
+        "kind": "AddKeyCredentialLink",
+        "label": "AddKeyCredentialLink",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-2202",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2174"
+      },
+      {
+        "id": "direct-1f9aeb48436dad2a7ea9285d",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2174"
+      },
+      {
+        "id": "direct-cc88f46cc150e7ce561a18ed",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "PHANTOM.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2167"
+      },
+      {
+        "id": "direct-402efc52e7987932547f4c60",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2167"
+      },
+      {
+        "id": "direct-fb400fab93b0712a7f6b72d2",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394"
+      },
+      {
+        "id": "direct-6df4e5c40c4e0f14c1e8eab7",
+        "kind": "GetChangesAll",
+        "label": "GetChangesAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-516",
+        "target": "S-1-5-21-2697957641-2271029196-387917394"
+      },
+      {
+        "id": "direct-c0236efabcc9884e00f79787",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-2187",
+        "target": "PHANTOM.CORP-S-1-5-32-550"
+      },
+      {
+        "id": "direct-a16b3fd7b8eff10b3f7173fa",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "PHANTOM.CORP-S-1-5-32-550"
+      },
+      {
+        "id": "direct-87adc669e50ba72a869c9da6",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "PHANTOM.CORP-S-1-5-32-550"
+      },
+      {
+        "id": "direct-0f6e9f0dac36c0648ee17616",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "PHANTOM.CORP-S-1-5-32-550"
+      },
+      {
+        "id": "direct-b5f5ace7dc317377397d18e3",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "PHANTOM.CORP-S-1-5-32-548"
+      },
+      {
+        "id": "direct-b8286f4bf6dddbd1a7ca58c3",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "PHANTOM.CORP-S-1-5-32-548"
+      },
+      {
+        "id": "direct-6b28463d79ffde84fbe9ab40",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "PHANTOM.CORP-S-1-5-32-548"
+      },
+      {
+        "id": "direct-7609705d051f8eba6e183f29",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-516"
+      },
+      {
+        "id": "direct-4e5893f9ee7fdf1478ab8b9e",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-516"
+      },
+      {
+        "id": "direct-c43621ad3ca5d2703457cc90",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-516"
+      },
+      {
+        "id": "direct-9d52fa4f8c9068362b735c6c",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-500",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-518"
+      },
+      {
+        "id": "direct-a37ed2d6768c50c8fb9808f7",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-518"
+      },
+      {
+        "id": "direct-ea4886b174a31f14cd4a495e",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-518"
+      },
+      {
+        "id": "direct-508514337c147803b1ae0c30",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-518"
+      },
+      {
+        "id": "direct-8638bb52836a27378e86e551",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-500",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-519"
+      },
+      {
+        "id": "direct-a431b7862d4dbf22a6250cdc",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-519"
+      },
+      {
+        "id": "direct-f42886211535f74b8010b61d",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-519"
+      },
+      {
+        "id": "direct-7adee376f945e386b6ffe044",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-519"
+      },
+      {
+        "id": "direct-9fff84de2f86c17c6113c201",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-2167",
+        "target": "PHANTOM.CORP-S-1-5-32-554"
+      },
+      {
+        "id": "direct-929be3b32274327984e37474",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-502"
+      },
+      {
+        "id": "direct-f65e7c5adce8d1bdae594b99",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-502"
+      },
+      {
+        "id": "direct-d6cabf348f798ff11c0aa360",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-502"
+      },
+      {
+        "id": "direct-63748f1f479b2c82572f3209",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-502"
+      },
+      {
+        "id": "direct-af3ea2d36fa21e9e95696d99",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2202"
+      },
+      {
+        "id": "direct-38050c382e9e4b8bfa65fde5",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2202"
+      },
+      {
+        "id": "direct-e05806cd958876c45e3dfae9",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2202"
+      },
+      {
+        "id": "direct-a252bc65e23619a2df593a5b",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2202"
+      },
+      {
+        "id": "direct-62070312869579055cf548ed",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "PHANTOM.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2203"
+      },
+      {
+        "id": "direct-36b56f0c3fb046e1accde547",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-2202",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2203"
+      },
+      {
+        "id": "direct-a1beee7cfc2f4e31c0ac00dd",
+        "kind": "AddKeyCredentialLink",
+        "label": "AddKeyCredentialLink",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-2202",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2203"
+      },
+      {
+        "id": "direct-9f3a3bbf8946d818ce5bf3cf",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-500"
+      },
+      {
+        "id": "direct-3987c7e18d1c06e1056f375a",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-500"
+      },
+      {
+        "id": "direct-fffd51b7ac36131a062757ea",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-500"
+      },
+      {
+        "id": "direct-d2ce0ff03a713e8951de494d",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-500"
+      },
+      {
+        "id": "direct-cdd04b32600453a7f8b42a12",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2187"
+      },
+      {
+        "id": "direct-7a5be4bdc1aa9240db535b6a",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2187"
+      },
+      {
+        "id": "direct-76a6b17a85aec0b89e4a0fd2",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2187"
+      },
+      {
+        "id": "direct-b1622090077e12aae7e22052",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2187"
+      },
+      {
+        "id": "direct-3800e5a556ccf37504e6acd0",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2173"
+      },
+      {
+        "id": "direct-8db47de88c322e5a4f2fd2ee",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2173"
+      },
+      {
+        "id": "direct-3cdc925bdd4e9196878360a5",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2173"
+      },
+      {
+        "id": "direct-d7935c6518a8e0751b235d86",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2173"
+      },
+      {
+        "id": "direct-a1bc6592424c5f69bb1f7708",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2191"
+      },
+      {
+        "id": "direct-5f977491e719c34297245f8b",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2191"
+      },
+      {
+        "id": "direct-84c163a30387fb80f5d0d014",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2191"
+      },
+      {
+        "id": "direct-7fd1630ecafc6e7520acae46",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2191"
+      },
+      {
+        "id": "direct-ec271436a8d42ee44a182e92",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2197"
+      },
+      {
+        "id": "direct-089e63e0afe01bf3462d58eb",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2197"
+      },
+      {
+        "id": "direct-3410d64ede1bec9629d09671",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2197"
+      },
+      {
+        "id": "direct-48cea49d0b79a8b73fcc0b48",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2697957641-2271029196-387917394-2197"
+      },
+      {
+        "id": "direct-bc5596eff62e754cd744101a",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true,
+          "primary_group_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-1000",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-516"
+      },
+      {
+        "id": "direct-8e6dc5acc048e0f7c93bcab9",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1000"
+      },
+      {
+        "id": "direct-e402353a48897d1db710fc0b",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1000"
+      },
+      {
+        "id": "direct-28f6d1990035a783813f3ce0",
+        "kind": "AddKeyCredentialLink",
+        "label": "AddKeyCredentialLink",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-526",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1000"
+      },
+      {
+        "id": "direct-d1ad88e0f74d4fe34ea144a1",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1000"
+      },
+      {
+        "id": "direct-92ab62e366ec723fd24065c3",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666"
+      },
+      {
+        "id": "direct-e822c443fd0835aef219248f",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666"
+      },
+      {
+        "id": "direct-ea2f8cd244a962cb66fc2f4c",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666"
+      },
+      {
+        "id": "direct-a3050f75861be2211deda6f5",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666"
+      },
+      {
+        "id": "direct-71036ac7bbb72563c640392b",
+        "kind": "GetChangesAll",
+        "label": "GetChangesAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-516",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666"
+      },
+      {
+        "id": "direct-382a2e499a53ecc1822e270e",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-514"
+      },
+      {
+        "id": "direct-671aad86b9b882fc61a7f6c6",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-514"
+      },
+      {
+        "id": "direct-ecb05f9e5051a357230518da",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-514"
+      },
+      {
+        "id": "direct-299c886d7eb434251267664d",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-526"
+      },
+      {
+        "id": "direct-89ecb80e6e44d0de99ffda89",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-526"
+      },
+      {
+        "id": "direct-9f9be130457111973d60fd7f",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-526"
+      },
+      {
+        "id": "direct-a0609e86983492f5c8d6f2ea",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-516"
+      },
+      {
+        "id": "direct-4a7b2eb90a60af9eea371b1d",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-516"
+      },
+      {
+        "id": "direct-4a09d538b14a80c33bd7ad93",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-516"
+      },
+      {
+        "id": "direct-2914e19c9a27a374a9b1e149",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-516"
+      },
+      {
+        "id": "direct-ccb148d017460c8f82766864",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-516"
+      },
+      {
+        "id": "direct-69e7a482c1e0aa9cacaf3626",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-516"
+      },
+      {
+        "id": "direct-655f29479625952c84c67fd4",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-516"
+      },
+      {
+        "id": "direct-3f4cb06203862c5218f3464a",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-553"
+      },
+      {
+        "id": "direct-2de267e0bfdbffad403357ce",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-553"
+      },
+      {
+        "id": "direct-77fd91fc72b63d214e43db28",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-553"
+      },
+      {
+        "id": "direct-79f1c22ced161bae056a1c9a",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-513"
+      },
+      {
+        "id": "direct-2da70bd802dab346aabdba11",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-513"
+      },
+      {
+        "id": "direct-97815ab7304c68f686eb6772",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-513"
+      },
+      {
+        "id": "direct-eda729c4cade0368130824c7",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-1104",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-512"
+      },
+      {
+        "id": "direct-277e661a15ac116b9cfed584",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-1105",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-512"
+      },
+      {
+        "id": "direct-a68b8c9cb1f0a22d7b9b656e",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-1106",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-512"
+      },
+      {
+        "id": "direct-ce8b9e85dde1cd720a6b0583",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-500",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-512"
+      },
+      {
+        "id": "direct-d3d1aaa0a1899b5a33088d1f",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-512"
+      },
+      {
+        "id": "direct-5ec6051be7f0f06ab8d9782b",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-512"
+      },
+      {
+        "id": "direct-b44198e84a683985eba202eb",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-512"
+      },
+      {
+        "id": "direct-265f17601bef80742c4fa593",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-512"
+      },
+      {
+        "id": "direct-2a4e15ba0a59251a0428270a",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-512"
+      },
+      {
+        "id": "direct-6fb7c60499ad1c25a9e0d5d6",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-512"
+      },
+      {
+        "id": "direct-aee7b1890d436f69e2b7e414",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-512"
+      },
+      {
+        "id": "direct-902509c44080ba2dc8551200",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-515"
+      },
+      {
+        "id": "direct-44039d3e00e51daa6407727d",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-515"
+      },
+      {
+        "id": "direct-34e647eb2f2082b6f1ac1cf3",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-515"
+      },
+      {
+        "id": "direct-c0ecdf6d9e0e77782a8b4a9b",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-571"
+      },
+      {
+        "id": "direct-96a2c84c7ae3d774963a539e",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-571"
+      },
+      {
+        "id": "direct-b8d2ec370ea725cb071b24b0",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-571"
+      },
+      {
+        "id": "direct-4dcf28bcc1da353935e6e9ea",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-500",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-520"
+      },
+      {
+        "id": "direct-e0e27e252edb5bba06c165f2",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-520"
+      },
+      {
+        "id": "direct-1bdf490375c17fa63dee0d90",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-520"
+      },
+      {
+        "id": "direct-ae4f88c6214600d74cc2a3b2",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-520"
+      },
+      {
+        "id": "direct-f1ae049981afcda678f151e9",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-514",
+        "target": "GHOST.CORP-S-1-5-32-546"
+      },
+      {
+        "id": "direct-71750b2aadfd4f841d5cce7e",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-501",
+        "target": "GHOST.CORP-S-1-5-32-546"
+      },
+      {
+        "id": "direct-693de9898cfd37d9df290f87",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "GHOST.CORP-S-1-5-32-546"
+      },
+      {
+        "id": "direct-73d450cf43fb8a9a70faf99d",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "GHOST.CORP-S-1-5-32-546"
+      },
+      {
+        "id": "direct-f6ac006bc27908bfa1faf4aa",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-517"
+      },
+      {
+        "id": "direct-d48b3462e94b0e6ae1c5d0a6",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-517"
+      },
+      {
+        "id": "direct-a00ea6c261c62537a5fc8880",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-517"
+      },
+      {
+        "id": "direct-9f8d553306ae44c83e12ec27",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "GHOST.CORP-S-1-5-32-573"
+      },
+      {
+        "id": "direct-3277b935a8e81a0437fbdc85",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "GHOST.CORP-S-1-5-32-573"
+      },
+      {
+        "id": "direct-86256cf68b5a62a4b789c4f0",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true,
+          "primary_group_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-502",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-513"
+      },
+      {
+        "id": "direct-6ce80d01689e459f8d5c58ea",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-502"
+      },
+      {
+        "id": "direct-363622c8f117337960848d88",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-502"
+      },
+      {
+        "id": "direct-88cd820bf18a8dce0cbd9268",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-502"
+      },
+      {
+        "id": "direct-d98f4d0d684ce9f86047c436",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-502"
+      },
+      {
+        "id": "direct-7e36e3ec6ee57ca0886c9b67",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-502"
+      },
+      {
+        "id": "direct-c8b6c6283008fe36ebaab398",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-502"
+      },
+      {
+        "id": "direct-5334dede0c98cf0d94ecbe8d",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-502"
+      },
+      {
+        "id": "direct-7b408a952e3da8d1e32cabcc",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-502"
+      },
+      {
+        "id": "direct-136460f4aab54073c3f4affd",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-502"
+      },
+      {
+        "id": "direct-77400075b2e69282db54df78",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true,
+          "primary_group_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-1104",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-513"
+      },
+      {
+        "id": "direct-c010fcbb0825c0ad2e214138",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1104"
+      },
+      {
+        "id": "direct-b74ba35546ae64ce0f7dfb9e",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1104"
+      },
+      {
+        "id": "direct-3e18c630ec534162bc413cb7",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1104"
+      },
+      {
+        "id": "direct-34207b90b8f8f814ed10427a",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1104"
+      },
+      {
+        "id": "direct-79c882947570a8d9d4b0776c",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1104"
+      },
+      {
+        "id": "direct-b4d95d85ad9358ef8172c377",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1104"
+      },
+      {
+        "id": "direct-02223ee5f4340cdf9714d0a5",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1104"
+      },
+      {
+        "id": "direct-641067af4ba42ddf17ccfb9e",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1104"
+      },
+      {
+        "id": "direct-6a624a7d3f046259c05534dc",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1104"
+      },
+      {
+        "id": "direct-6a0624b098620336a0d72837",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true,
+          "primary_group_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-500",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-513"
+      },
+      {
+        "id": "direct-34c6f18ebdc3b0fab743580f",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-500"
+      },
+      {
+        "id": "direct-3ed622541b8797e63c9bcaa9",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-500"
+      },
+      {
+        "id": "direct-b3ed9a92d00d2a790f425456",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-500"
+      },
+      {
+        "id": "direct-9871aed34a20b8eca43b855a",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-500"
+      },
+      {
+        "id": "direct-270d668ab3993577f57958fb",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-500"
+      },
+      {
+        "id": "direct-ecaa6375d66190305ada54a8",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-500"
+      },
+      {
+        "id": "direct-83b3bc29d4d7b580978a7186",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-500"
+      },
+      {
+        "id": "direct-4c11056c16c2aa23fc91bbfc",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-500"
+      },
+      {
+        "id": "direct-15812529aae56190292cf708",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-500"
+      },
+      {
+        "id": "direct-c641491c03443b8117b9e860",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true,
+          "primary_group_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-501",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-514"
+      },
+      {
+        "id": "direct-8d9beeeca10285aa101be5c4",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-501"
+      },
+      {
+        "id": "direct-7a6e8c181940f9f19f53a378",
+        "kind": "AddKeyCredentialLink",
+        "label": "AddKeyCredentialLink",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-526",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-501"
+      },
+      {
+        "id": "direct-45a96a18a395120d1de9e103",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": true,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-501"
+      },
+      {
+        "id": "direct-e63598928d9d56ae5d5b1cf7",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true,
+          "primary_group_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-1105",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-513"
+      },
+      {
+        "id": "direct-d1092ddc820f9e9ba97d6141",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1105"
+      },
+      {
+        "id": "direct-4cad1073bd4060dff64709a1",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1105"
+      },
+      {
+        "id": "direct-a0384beeecfb9f491bcc105a",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1105"
+      },
+      {
+        "id": "direct-654375c5a22ff2a033ff7446",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1105"
+      },
+      {
+        "id": "direct-3096da0b3cdf896523958abd",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1105"
+      },
+      {
+        "id": "direct-6e326cd5fd21671826e9d3ad",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1105"
+      },
+      {
+        "id": "direct-0c46c3d074b8afe39cf35025",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1105"
+      },
+      {
+        "id": "direct-eb9e35d6081d92952afac518",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1105"
+      },
+      {
+        "id": "direct-a15440d61c37de9ad9c870ce",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1105"
+      },
+      {
+        "id": "direct-604481d08d54ef8657cd1501",
+        "kind": "MemberOf",
+        "label": "MemberOf",
+        "lastSeen": null,
+        "properties": {
+          "approximate": true,
+          "collector_observation": true,
+          "primary_group_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-1106",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-513"
+      },
+      {
+        "id": "direct-02bf0bf2dc157c804e7b426b",
+        "kind": "Owns",
+        "label": "Owns",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1106"
+      },
+      {
+        "id": "direct-eaa2eeadaa05b87385b1fc62",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1106"
+      },
+      {
+        "id": "direct-d99e1c92193e55684a7f293e",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1106"
+      },
+      {
+        "id": "direct-afe7aa5648f11ce6e83edce0",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1106"
+      },
+      {
+        "id": "direct-00071d94deecacbe89231aa0",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1106"
+      },
+      {
+        "id": "direct-a9e660dc7ccb8c7a63730846",
+        "kind": "WriteDacl",
+        "label": "WriteDacl",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1106"
+      },
+      {
+        "id": "direct-1a2e8e7dd1c1296e2bc996cc",
+        "kind": "WriteOwner",
+        "label": "WriteOwner",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1106"
+      },
+      {
+        "id": "direct-0208b67f99dd548c44066f02",
+        "kind": "AllExtendedRights",
+        "label": "AllExtendedRights",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1106"
+      },
+      {
+        "id": "direct-470aecaf2a40c4536b9bb1a4",
+        "kind": "GenericWrite",
+        "label": "GenericWrite",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "target": "S-1-5-21-2845847946-3451170323-4261139666-1106"
+      },
+      {
+        "id": "direct-fb0efaed366216c1e73e1d9d",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-3702535222-3822678775-2090119576-1117"
+      },
+      {
+        "id": "direct-fa15960116d12a5a50324bbf",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-3702535222-3822678775-2090119576-1114"
+      },
+      {
+        "id": "direct-cfebb6da9c3ab7fa43b72380",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-3702535222-3822678775-2090119576-1101"
+      },
+      {
+        "id": "direct-9c93562be48b48fee504dcd8",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-3702535222-3822678775-2090119576-553"
+      },
+      {
+        "id": "direct-5a55f63dc12760030d7239df",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "WRAITH.CORP-S-1-5-32-562"
+      },
+      {
+        "id": "direct-7f6b6e442e6ad73a98f259ec",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "WRAITH.CORP-S-1-5-32-559"
+      },
+      {
+        "id": "direct-ea603f4f755ebfc2bdb066f4",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "WRAITH.CORP-S-1-5-32-556"
+      },
+      {
+        "id": "direct-1d904e3f5eed9c11829aa825",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "WRAITH.CORP-S-1-5-32-560"
+      },
+      {
+        "id": "direct-257979af479493d91854a9c8",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "WRAITH.CORP-S-1-5-32-582"
+      },
+      {
+        "id": "direct-3d7e9e5d5e242af58676217d",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "WRAITH.CORP-S-1-5-32-577"
+      },
+      {
+        "id": "direct-44959665f9a5ab59751d77f3",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-3702535222-3822678775-2090119576-1107"
+      },
+      {
+        "id": "direct-196d11fede6e457b0f18a89b",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "WRAITH.CORP-S-1-5-32-561"
+      },
+      {
+        "id": "direct-1908fb2c0b2ae9d0080b6a9a",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-3702535222-3822678775-2090119576-1157"
+      },
+      {
+        "id": "direct-02f2c4777f2a10a8fb76c44f",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-3702535222-3822678775-2090119576-1174"
+      },
+      {
+        "id": "direct-50057e2cf0017f1ce0f93f13",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-3702535222-3822678775-2090119576-1182"
+      },
+      {
+        "id": "direct-08b30c39624fe1018c1ea0ad",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-3702535222-3822678775-2090119576-1175"
+      },
+      {
+        "id": "direct-080be2b466b73eb268322f54",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-3702535222-3822678775-2090119576-1179"
+      },
+      {
+        "id": "direct-2f96df97180d68dd5eb09396",
+        "kind": "GenericAll",
+        "label": "GenericAll",
+        "lastSeen": null,
+        "properties": {
+          "IsInherited": false,
+          "approximate": true,
+          "collector_observation": true
+        },
+        "source": "WRAITH.CORP-S-1-5-32-548",
+        "target": "S-1-5-21-3702535222-3822678775-2090119576-1171"
+      }
+    ],
+    "nodes": {
+      "GHOST.CORP-S-1-5-20": {
+        "id": "GHOST.CORP-S-1-5-20",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "NETWORK SERVICE@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "GHOST.CORP-S-1-5-20",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "NETWORK SERVICE@GHOST.CORP"
+        }
+      },
+      "GHOST.CORP-S-1-5-32-546": {
+        "id": "GHOST.CORP-S-1-5-32-546",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "GUESTS@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "GHOST.CORP-S-1-5-32-546",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "GUESTS@GHOST.CORP"
+        }
+      },
+      "GHOST.CORP-S-1-5-32-573": {
+        "id": "GHOST.CORP-S-1-5-32-573",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "EVENT LOG READERS@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "GHOST.CORP-S-1-5-32-573",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "EVENT LOG READERS@GHOST.CORP"
+        }
+      },
+      "PHANTOM.CORP-S-1-5-32-548": {
+        "id": "PHANTOM.CORP-S-1-5-32-548",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "ACCOUNT OPERATORS@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "PHANTOM.CORP-S-1-5-32-548",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "ACCOUNT OPERATORS@PHANTOM.CORP"
+        }
+      },
+      "PHANTOM.CORP-S-1-5-32-550": {
+        "id": "PHANTOM.CORP-S-1-5-32-550",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "PRINT OPERATORS@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "PHANTOM.CORP-S-1-5-32-550",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "PRINT OPERATORS@PHANTOM.CORP"
+        }
+      },
+      "PHANTOM.CORP-S-1-5-32-554": {
+        "id": "PHANTOM.CORP-S-1-5-32-554",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "PRE-WINDOWS 2000 COMPATIBLE ACCESS@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "PHANTOM.CORP-S-1-5-32-554",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "PRE-WINDOWS 2000 COMPATIBLE ACCESS@PHANTOM.CORP"
+        }
+      },
+      "PHANTOM.CORP-S-1-5-32-555": {
+        "id": "PHANTOM.CORP-S-1-5-32-555",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "REMOTE DESKTOP USERS@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "PHANTOM.CORP-S-1-5-32-555",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "REMOTE DESKTOP USERS@PHANTOM.CORP"
+        }
+      },
+      "PHANTOM.CORP-S-1-5-32-559": {
+        "id": "PHANTOM.CORP-S-1-5-32-559",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "PERFORMANCE LOG USERS@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "PHANTOM.CORP-S-1-5-32-559",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "PERFORMANCE LOG USERS@PHANTOM.CORP"
+        }
+      },
+      "PHANTOM.CORP-S-1-5-32-568": {
+        "id": "PHANTOM.CORP-S-1-5-32-568",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "IIS_IUSRS@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "PHANTOM.CORP-S-1-5-32-568",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "IIS_IUSRS@PHANTOM.CORP"
+        }
+      },
+      "PHANTOM.CORP-S-1-5-32-577": {
+        "id": "PHANTOM.CORP-S-1-5-32-577",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "RDS MANAGEMENT SERVERS@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "PHANTOM.CORP-S-1-5-32-577",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "RDS MANAGEMENT SERVERS@PHANTOM.CORP"
+        }
+      },
+      "PHANTOM.CORP-S-1-5-32-580": {
+        "id": "PHANTOM.CORP-S-1-5-32-580",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "REMOTE MANAGEMENT USERS@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "PHANTOM.CORP-S-1-5-32-580",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "REMOTE MANAGEMENT USERS@PHANTOM.CORP"
+        }
+      },
+      "PHANTOM.CORP-S-1-5-32-582": {
+        "id": "PHANTOM.CORP-S-1-5-32-582",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "STORAGE REPLICA ADMINISTRATORS@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "PHANTOM.CORP-S-1-5-32-582",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "STORAGE REPLICA ADMINISTRATORS@PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394",
+        "kind": "Domain",
+        "kinds": [
+          "Domain"
+        ],
+        "label": "PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-1103": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-1103",
+        "kind": "Computer",
+        "kinds": [
+          "Computer"
+        ],
+        "label": "JONAS-TEST-MS01.PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-1103",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "enabled": true,
+          "name": "JONAS-TEST-MS01.PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-2167": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-2167",
+        "kind": "Computer",
+        "kinds": [
+          "Computer"
+        ],
+        "label": "SRV-SHARPHOUND.PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-2167",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "enabled": true,
+          "name": "SRV-SHARPHOUND.PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-2173": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-2173",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "ALICE@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-2173",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "enabled": true,
+          "name": "ALICE@PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-2174": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-2174",
+        "kind": "Computer",
+        "kinds": [
+          "Computer"
+        ],
+        "label": "ALICE-LAPTOP.PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-2174",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "enabled": true,
+          "name": "ALICE-LAPTOP.PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-2187": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-2187",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "ANDY@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-2187",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "enabled": true,
+          "name": "ANDY@PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-2191": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-2191",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "FABIAN@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-2191",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "enabled": true,
+          "name": "FABIAN@PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-2197": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-2197",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "HACKERDA@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-2197",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "enabled": true,
+          "name": "HACKERDA@PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-2202": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-2202",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "DU001@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-2202",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "enabled": true,
+          "name": "DU001@PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-2203": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-2203",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "STEPHEN@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-2203",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "enabled": true,
+          "name": "STEPHEN@PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-500": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-500",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "ADMINISTRATOR@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-500",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "enabled": true,
+          "name": "ADMINISTRATOR@PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-502": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-502",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "KRBTGT@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-502",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "enabled": false,
+          "name": "KRBTGT@PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-516": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-516",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "DOMAIN CONTROLLERS@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-516",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "DOMAIN CONTROLLERS@PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-518": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-518",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "SCHEMA ADMINS@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-518",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "SCHEMA ADMINS@PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2697957641-2271029196-387917394-519": {
+        "id": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "ENTERPRISE ADMINS@PHANTOM.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2697957641-2271029196-387917394-519",
+        "properties": {
+          "domain": "PHANTOM.CORP",
+          "domainsid": "S-1-5-21-2697957641-2271029196-387917394",
+          "name": "ENTERPRISE ADMINS@PHANTOM.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666",
+        "kind": "Domain",
+        "kinds": [
+          "Domain"
+        ],
+        "label": "GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-1000": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-1000",
+        "kind": "Computer",
+        "kinds": [
+          "Computer"
+        ],
+        "label": "GHOST-DC01.GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-1000",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "enabled": true,
+          "name": "GHOST-DC01.GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-1104": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-1104",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "BH@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-1104",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "enabled": true,
+          "name": "BH@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-1105": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-1105",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "TOM@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-1105",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "enabled": false,
+          "name": "TOM@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-1106": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-1106",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "WALTER@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-1106",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "enabled": false,
+          "name": "WALTER@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-500": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-500",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "ADMINISTRATOR@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-500",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "enabled": true,
+          "name": "ADMINISTRATOR@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-501": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-501",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "GUEST@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-501",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "enabled": false,
+          "name": "GUEST@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-502": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-502",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "KRBTGT@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-502",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "enabled": false,
+          "name": "KRBTGT@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-512": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "DOMAIN ADMINS@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-512",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "DOMAIN ADMINS@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-513": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-513",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "DOMAIN USERS@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-513",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "DOMAIN USERS@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-514": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-514",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "DOMAIN GUESTS@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-514",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "DOMAIN GUESTS@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-515": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-515",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "DOMAIN COMPUTERS@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-515",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "DOMAIN COMPUTERS@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-516": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-516",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "DOMAIN CONTROLLERS@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-516",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "DOMAIN CONTROLLERS@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-517": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-517",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "CERT PUBLISHERS@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-517",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "CERT PUBLISHERS@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-520": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-520",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "GROUP POLICY CREATOR OWNERS@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-520",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "GROUP POLICY CREATOR OWNERS@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-526": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-526",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "KEY ADMINS@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-526",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "KEY ADMINS@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-553": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-553",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "RAS AND IAS SERVERS@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-553",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "RAS AND IAS SERVERS@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-2845847946-3451170323-4261139666-571": {
+        "id": "S-1-5-21-2845847946-3451170323-4261139666-571",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "ALLOWED RODC PASSWORD REPLICATION GROUP@GHOST.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-2845847946-3451170323-4261139666-571",
+        "properties": {
+          "domain": "GHOST.CORP",
+          "domainsid": "S-1-5-21-2845847946-3451170323-4261139666",
+          "name": "ALLOWED RODC PASSWORD REPLICATION GROUP@GHOST.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576",
+        "kind": "Domain",
+        "kinds": [
+          "Domain"
+        ],
+        "label": "WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-1101": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-1101",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "DNSADMINS@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-1101",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "DNSADMINS@WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-1107": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-1107",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "T0_ADMINS_DOMAIN@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-1107",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "T0_ADMINS_DOMAIN@WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-1112": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-1112",
+        "kind": "Computer",
+        "kinds": [
+          "Computer"
+        ],
+        "label": "EXTRODC01.WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-1112",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "enabled": true,
+          "name": "EXTRODC01.WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-1114": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-1114",
+        "kind": "Computer",
+        "kinds": [
+          "Computer"
+        ],
+        "label": "EXTSRV01.WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-1114",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "enabled": true,
+          "name": "EXTSRV01.WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-1117": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-1117",
+        "kind": "Computer",
+        "kinds": [
+          "Computer"
+        ],
+        "label": "EXTSRV02.WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-1117",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "enabled": false,
+          "name": "EXTSRV02.WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-1119": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-1119",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "RODCMANAGER@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-1119",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "enabled": true,
+          "name": "RODCMANAGER@WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-1157": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-1157",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "HEALTHMAILBOXABC60D0@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-1157",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "enabled": true,
+          "name": "HEALTHMAILBOXABC60D0@WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-1171": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-1171",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "EXCHANGE-ADMIN@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-1171",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "enabled": true,
+          "name": "EXCHANGE-ADMIN@WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-1174": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-1174",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "TESTER@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-1174",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "enabled": true,
+          "name": "TESTER@WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-1175": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-1175",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "T1-ADMIN@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-1175",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "enabled": true,
+          "name": "T1-ADMIN@WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-1179": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-1179",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "TARGET@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-1179",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "enabled": true,
+          "name": "TARGET@WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-1182": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-1182",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "VICTIMUSERB@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-1182",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "enabled": true,
+          "name": "VICTIMUSERB@WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-500": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-500",
+        "kind": "User",
+        "kinds": [
+          "User"
+        ],
+        "label": "ADMINISTRATOR@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-500",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "enabled": true,
+          "name": "ADMINISTRATOR@WRAITH.CORP"
+        }
+      },
+      "S-1-5-21-3702535222-3822678775-2090119576-553": {
+        "id": "S-1-5-21-3702535222-3822678775-2090119576-553",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "RAS AND IAS SERVERS@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "S-1-5-21-3702535222-3822678775-2090119576-553",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "RAS AND IAS SERVERS@WRAITH.CORP"
+        }
+      },
+      "WRAITH.CORP-S-1-5-32-548": {
+        "id": "WRAITH.CORP-S-1-5-32-548",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "ACCOUNT OPERATORS@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "WRAITH.CORP-S-1-5-32-548",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "ACCOUNT OPERATORS@WRAITH.CORP"
+        }
+      },
+      "WRAITH.CORP-S-1-5-32-549": {
+        "id": "WRAITH.CORP-S-1-5-32-549",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "SERVER OPERATORS@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "WRAITH.CORP-S-1-5-32-549",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "SERVER OPERATORS@WRAITH.CORP"
+        }
+      },
+      "WRAITH.CORP-S-1-5-32-556": {
+        "id": "WRAITH.CORP-S-1-5-32-556",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "NETWORK CONFIGURATION OPERATORS@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "WRAITH.CORP-S-1-5-32-556",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "NETWORK CONFIGURATION OPERATORS@WRAITH.CORP"
+        }
+      },
+      "WRAITH.CORP-S-1-5-32-559": {
+        "id": "WRAITH.CORP-S-1-5-32-559",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "PERFORMANCE LOG USERS@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "WRAITH.CORP-S-1-5-32-559",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "PERFORMANCE LOG USERS@WRAITH.CORP"
+        }
+      },
+      "WRAITH.CORP-S-1-5-32-560": {
+        "id": "WRAITH.CORP-S-1-5-32-560",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "WINDOWS AUTHORIZATION ACCESS GROUP@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "WRAITH.CORP-S-1-5-32-560",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "WINDOWS AUTHORIZATION ACCESS GROUP@WRAITH.CORP"
+        }
+      },
+      "WRAITH.CORP-S-1-5-32-561": {
+        "id": "WRAITH.CORP-S-1-5-32-561",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "TERMINAL SERVER LICENSE SERVERS@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "WRAITH.CORP-S-1-5-32-561",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "TERMINAL SERVER LICENSE SERVERS@WRAITH.CORP"
+        }
+      },
+      "WRAITH.CORP-S-1-5-32-562": {
+        "id": "WRAITH.CORP-S-1-5-32-562",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "DISTRIBUTED COM USERS@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "WRAITH.CORP-S-1-5-32-562",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "DISTRIBUTED COM USERS@WRAITH.CORP"
+        }
+      },
+      "WRAITH.CORP-S-1-5-32-577": {
+        "id": "WRAITH.CORP-S-1-5-32-577",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "RDS MANAGEMENT SERVERS@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "WRAITH.CORP-S-1-5-32-577",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "RDS MANAGEMENT SERVERS@WRAITH.CORP"
+        }
+      },
+      "WRAITH.CORP-S-1-5-32-582": {
+        "id": "WRAITH.CORP-S-1-5-32-582",
+        "kind": "Group",
+        "kinds": [
+          "Group"
+        ],
+        "label": "STORAGE REPLICA ADMINISTRATORS@WRAITH.CORP",
+        "lastSeen": null,
+        "objectId": "WRAITH.CORP-S-1-5-32-582",
+        "properties": {
+          "domain": "WRAITH.CORP",
+          "domainsid": "S-1-5-21-3702535222-3822678775-2090119576",
+          "name": "STORAGE REPLICA ADMINISTRATORS@WRAITH.CORP"
+        }
+      }
+    }
+  }
+}

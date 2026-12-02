@@ -17,6 +17,7 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 from .evidence import local_path
+from .output import prepare_output, write_text
 
 
 VERSION = "0.2.0"
@@ -312,6 +313,15 @@ def render_markdown(report: dict) -> str:
                           f"Coverage: **{report['coverage']}**. Counts describe evaluated predicates; there is no overall passing score."])
     if report["synthetic"]:
         lines.extend(["", "**Synthetic demonstration. These findings validate fixture behavior and do not describe a real organization.**"])
+    lines.extend(["", "## Why Unknown?", "",
+                  "Unknown means required evidence is missing, stale, conflicting or outside the supported scope. A missing qualifier cannot establish effective authority."])
+    unknown = [finding for finding in report["findings"] if finding["status"] == "Unknown"]
+    if not unknown:
+        lines.append("No evaluated finding is Unknown in this run; overall coverage can still be partial.")
+    for finding in unknown[:100]:
+        lines.append(f"- {_md(finding['check_id'])} ({_md(finding['finding_id'])}): " + "; ".join(_md(item) for item in finding["missing_evidence"]))
+    if len(unknown) > 100:
+        lines.append("Additional Unknown findings are listed below and retained in JSON.")
     lines.extend(["", "## Proposed remediation", ""])
     if not report["remediation"]:
         lines.append("This run has no evidence-backed remediation actions. Review the Unknown and incomplete results.")
@@ -423,6 +433,15 @@ def render_html(report: dict) -> str:
     out.append(f'<div class="banner{ " warning" if report["coverage"] != "complete" else ""}"><strong>Assessment coverage: {report["coverage"]}</strong><p>Counts describe bounded predicates in the assessed scope. There is no overall passing score. A permission path does not establish exploitation, cloud sign-in, or MFA bypass.</p></div>')
     baseline_link = ' | <a href="#upstream">Imported baseline results</a>' if report["upstream_findings"] else ''
     out.append('<nav aria-label="Report sections"><a href="#actions">Remediation</a> | <a href="#findings">Findings</a>' + baseline_link + ' | <a href="#sources">Sources and coverage</a> | <a href="#evidence">Evidence</a></nav></header><main id="main" tabindex="-1">')
+    out.append('<section id="why-unknown"><h2>Why Unknown?</h2><p>Unknown means required evidence is missing, stale, conflicting or outside the supported scope. A missing qualifier cannot establish effective authority.</p>')
+    unknown = [finding for finding in report["findings"] if finding["status"] == "Unknown"]
+    if unknown:
+        out.append('<ul>' + "".join('<li><code>' + _escape(finding["check_id"]) + '</code> (' + _escape(finding["finding_id"]) + '): ' + _escape("; ".join(finding["missing_evidence"])) + '</li>' for finding in unknown[:100]) + '</ul>')
+    else:
+        out.append('<p>No evaluated finding is Unknown in this run; overall coverage can still be partial.</p>')
+    if len(unknown) > 100:
+        out.append('<p>Additional Unknown findings are listed below and retained in JSON.</p>')
+    out.append('</section>')
     out.append('<section aria-label="Result counts"><table class="results"><caption>Result counts</caption><thead><tr><th scope="col">Result</th><th scope="col">Count</th><th scope="col">Meaning</th></tr></thead><tbody>')
     titles = {"Fail": "Supported exposures", "Unknown": "Unknown results", "Pass": "Disproved predicates", "ReviewRequired": "Review needed", "Error": "Errors", "NotApplicable": "Not applicable"}
     for state in ("Fail", "Unknown", "Pass", "ReviewRequired", "Error", "NotApplicable"):
@@ -506,22 +525,102 @@ def render_html(report: dict) -> str:
     return "\n".join(out)
 
 
-def write_reports(report: dict, output_dir: str | Path) -> dict[str, Path]:
-    """Write fixed local filenames; imported values never select output paths."""
+def share_safe_report(report: dict) -> dict:
+    """Produce a schema-valid disclosure view without source prose or payloads.
+
+    Stable IDs, hashes, timestamps, versions and result states remain identifying.
+    This projection is data minimization, not anonymization.
+    """
     validate_report(report)
-    content = {"json": ("report.json", json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n"),
-               "html": ("report.html", render_html(report)), "csv": ("findings.csv", render_csv(report)),
-               "markdown": ("report.md", render_markdown(report))}
-    if len(content["json"][1].encode("utf-8")) > MAX_REPORT_BYTES:
+    safe = copy.deepcopy(report)
+    omitted = "Description omitted in share-safe report."
+
+    def descriptions(record):
+        for key in ("title", "rationale", "message", "claim", "semantics", "details"):
+            if key in record:
+                record[key] = omitted
+        for key in ("limitations", "prerequisites", "missing_evidence"):
+            if record.get(key):
+                record[key] = [omitted]
+        for key in ("owner", "exception"):
+            if key in record:
+                record[key] = None
+
+    def scope_ids(scope):
+        return {key: value for key, value in scope.items()
+                if key.endswith("_id") and isinstance(value, str)}
+
+    safe["scope"] = scope_ids(safe["scope"])
+    safe["limitations"] = ["Share-safe disclosure view: raw observations, properties and descriptions omitted; stable IDs and hashes retained."]
+    for source in safe["sources"]:
+        if source["producer"] not in {"scubagear", "bloodhound-ce", "operator-evidence", "ScubaGear", "BloodHound"}:
+            source["producer"] = "Imported source"
+        source.pop("observations", None)
+        source["path"] = source["source_id"]
+        source["scope"] = scope_ids(source["scope"])
+        for key in ("collection_errors", "exclusions"):
+            if source.get(key):
+                source[key] = [omitted]
+        completeness = source["completeness"]
+        if isinstance(completeness, dict):
+            completeness["capabilities"] = [omitted] if completeness["capabilities"] else []
+    for entity in safe["entities"]:
+        if entity["kind"] not in {"ADUser", "ADGroup", "ADComputer", "ADDomain", "ADOU", "ADGPO", "CloudUser", "CloudGroup", "CloudApplication", "CloudServicePrincipal", "CloudTenant", "User", "Group", "Computer", "Unsupported"}:
+            entity["kind"] = "Unsupported"
+        entity["label"] = entity["id"]
+        entity["properties"] = {}
+    for edge in safe["edges"]:
+        if edge["type"] not in {"MemberOf", "ForceChangePassword", "GenericAll", "GenericWrite", "WriteDacl", "WriteOwner", "AddMember", "AddSelf", "AdminTo", "AZMemberOf", "AZAddMembers", "AZAddSecret", "AZOwns", "AZOwner", "AZContributor", "AZGlobalAdmin", "AZPrivilegedRoleAdmin"}:
+            edge["type"] = "Unsupported"
+        if "properties" in edge:
+            edge["properties"] = {}
+        descriptions(edge)
+    for record in safe["evidence"].values():
+        record.pop("value", None)
+    for link in safe["identity_links"]:
+        if link["method"] not in {"established_id_link", "verified-source-anchor", "verified-onpremises-sid"}:
+            link["method"] = "Method omitted"
+    for upstream in safe["upstream_findings"]:
+        # Upstream records allow extension fields; keep only the defined contract.
+        for key in set(upstream) - {"id", "source_id", "policy_id", "product", "result", "criticality", "details", "annotations", "evidence_refs"}:
+            del upstream[key]
+        if upstream["product"].lower() not in {"aad", "exo", "defender", "odv", "pbi", "sharepoint", "teams"}:
+            upstream["product"] = "Omitted"
+        if upstream["result"] not in {"Pass", "Fail", "Warning", "Manual", "Error", "N/A", "Not checked", "NotChecked"}:
+            upstream["result"] = "Omitted"
+        if upstream["criticality"] not in {"SHALL", "SHOULD", "SHALL NOT", "SHOULD NOT"}:
+            upstream["criticality"] = "Omitted"
+        descriptions(upstream)
+        upstream["annotations"] = {}
+    for finding in safe["findings"]:
+        descriptions(finding)
+        for path in finding["paths"]:
+            descriptions(path)
+        for action in finding["remediation"]:
+            descriptions(action)
+        for framework in ("nist", "attack"):
+            for mapping in finding["mappings"][framework]:
+                descriptions(mapping)
+    # Rebuild grouped actions from the projected findings, preserving consistency.
+    safe["remediation"] = _actions(safe["findings"])
+    validate_report(safe)
+    return safe
+
+
+def write_reports(report: dict, output_dir: str | Path, *,
+                  allow_tracked_output: bool = False, share_safe: bool = False) -> dict[str, Path]:
+    """Write fixed local filenames after checking every output destination."""
+    validate_report(report)
+    if share_safe:
+        report = share_safe_report(report)
+    directory = local_path(output_dir)
+    names = {"json": "report.json", "html": "report.html", "csv": "findings.csv", "markdown": "report.md"}
+    # Preflight every destination before creating a directory or writing any file.
+    targets = {kind: prepare_output(directory / name, allow_tracked_output=allow_tracked_output)
+               for kind, name in names.items()}
+    content = {"json": json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n",
+               "html": render_html(report), "csv": render_csv(report), "markdown": render_markdown(report)}
+    if len(content["json"].encode("utf-8")) > MAX_REPORT_BYTES:
         raise ValueError("Formatted JSON report exceeds the 32 MiB output limit; reduce the assessment scope")
-    directory = local_path(output_dir).resolve()
-    local_path(directory)
-    directory.mkdir(parents=True, exist_ok=True)
-    result = {}
-    for kind, (name, text) in content.items():
-        path = directory / name
-        if path.is_symlink() or path.resolve().parent != directory:
-            raise ValueError("Report output cannot follow a symbolic link outside its directory")
-        path.write_text(text, encoding="utf-8", newline="")
-        result[kind] = path
-    return result
+    return {kind: write_text(targets[kind], text, allow_tracked_output=allow_tracked_output)
+            for kind, text in content.items()}

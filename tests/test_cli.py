@@ -22,7 +22,7 @@ class CLITests(unittest.TestCase):
     def test_demo_writes_complete_readable_deliverables(self):
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)/"demo with spaces ; $ literal"
-            result=self.run_cli("demo","--output-dir",out)
+            result=self.run_cli("demo","--output-dir",out,"--allow-tracked-output")
             self.assertEqual(result.returncode,0,result.stderr)
             self.assertTrue((out/"bundle.json").is_file())
             self.assertTrue((out/"assessment.json").is_file())

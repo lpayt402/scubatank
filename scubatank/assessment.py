@@ -57,7 +57,7 @@ def _action(c,edges,entities):
         "evidence_refs":chosen["evidence_refs"],"owner":None,"exception":None}]
 
 
-def assess(bundle, *, as_of=None, max_age_hours=24, opa=None, evidence_root=None):
+def assess(bundle, *, as_of=None, max_age_hours=168, opa=None, evidence_root=None):
     verified=reverify(bundle,evidence_root)
     as_of=as_of or datetime.now(timezone.utc).isoformat().replace("+00:00","Z")
     timestamp(as_of)
@@ -100,9 +100,14 @@ def assess(bundle, *, as_of=None, max_age_hours=24, opa=None, evidence_root=None
             "coverage":"complete" if status=="Pass" else "partial","message":message,
             "evidence_refs":c["evidence_refs"],"affected_entity_ids":c["entity_ids"],"missing_evidence":gaps,
             "mappings":mapping(c["rule_id"],pins),"cause_id":cause,"limitations":c["limitations"],
-            "paths":[{"path_id":"path:"+c["candidate_id"],"entity_ids":c["entity_ids"],"edge_ids":c["edge_ids"],
-                "evidence_refs":c["evidence_refs"],"claim":message,"limitations":c["limitations"]}] if c["entity_ids"] else [],
-            "remediation":actions,"validation_state":"synthetic-tested"})
+            "paths":[{"path_id":"path:"+c["candidate_id"],"entity_ids":c["entity_ids"],"edge_ids":c["context"].get("shortest_path_edge_ids", c["edge_ids"]),
+                "evidence_refs":c["evidence_refs"],"claim":message,"limitations":c["limitations"],
+                **({"other_path_count":c["context"]["other_path_count"],
+                    "path_count_scope":c["context"]["path_count_scope"]}
+                   if "other_path_count" in c["context"] else {})}] if c["entity_ids"] else [],
+            "remediation":actions,"validation_state":"synthetic-tested",
+            **({"omitted_candidate_count":c["context"]["omitted_candidate_count"]}
+               if "omitted_candidate_count" in c["context"] else {})})
     scopes={"forest_ids":sorted({s["scope"]["forest_id"] for s in bundle["sources"] if "forest_id" in s["scope"]}),
         "tenant_ids":sorted({s["scope"]["tenant_id"] for s in bundle["sources"] if "tenant_id" in s["scope"]})}
     limitations=["Only six bounded correlations are implemented and tested with synthetic evidence. The remaining 126 catalog entries remain specifications.",
@@ -111,6 +116,7 @@ def assess(bundle, *, as_of=None, max_age_hours=24, opa=None, evidence_root=None
         "No live-environment validation, exploitation, tenant connection, credential collection or automatic remediation was performed.",
         "SCuBA results are original upstream posture context. A tenant-wide failure is not a per-user authentication bypass.",
         "Framework mappings are project-proposed partial evidence and potential behavior; they are not certification or detection coverage."]
+    limitations.extend(issue["message"] for issue in candidates.issues)
     if not verified:
         limitations.append("Original inputs were not reconstructed for this run; every rule decision remains Unknown.")
     return build_report(findings,run_id=run_id,generated_at=as_of,framework_versions=frameworks,

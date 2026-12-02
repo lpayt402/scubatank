@@ -6,6 +6,16 @@ Put a `manifest.json` beside the saved files. [The demo manifest](../fixtures/de
 
 The manifest and normalized bundle have strict, versioned schemas. [import-manifest.schema.json](../schemas/import-manifest.schema.json) forbids unsupported fields, including inline facts. [assessment-evidence.schema.json](../schemas/assessment-evidence.schema.json) defines normalized records. Facts must originate in a hashed JSON file. Every imported file is retained as a root observation; every normalized record points to the original JSON location. Manifest identity/hash, adapter versions and a deterministic import run ID support later reimport verification.
 
+## Adapter version table
+
+| Producer | Tested source version | Accepted contract | Adapter |
+| --- | --- | --- | --- |
+| ScubaGear | 1.8.0 | `scubagear-consolidated-1.8.0` | 1.0.0 |
+| BloodHound CE | 9.7.1 | `bloodhound-cypher-9.7.1` | 1.0.0 |
+| ScubaTank operator evidence | 1.0.0 | `operator-evidence-1.0.0` | 1.0.0 |
+
+A different source version is rejected with “version X is not supported; tested on Y.” ScubaGear 2.0.0 and BloodHound 9.10.1 are explicit rejection regressions, not supported versions. Numeric `CredentialTypeDiscounts.Password: 1` is harmless data; it does not establish ScubaGear 2.0.0 compatibility.
+
 ## ScubaGear
 
 Use the consolidated `ScubaResults_{UUID}.json` emitted without `KeepIndividualJSON`. CSV and the baseline-analyzer schema are different contracts. The adapter reads the [pinned Merge-JsonOutput producer](https://github.com/cisagov/ScubaGear/blob/2d01e711fcb74f615e1fbea6d06556a8dcbff11f/PowerShell/ScubaGear/Modules/Orchestrator.psm1) and was checked against its [public sample report](https://github.com/cisagov/ScubaGear/blob/2d01e711fcb74f615e1fbea6d06556a8dcbff11f/PowerShell/ScubaGear/Sample-Reports/ScubaResults_fa5589b7-d528-4f80.json). That public sample imported 92 original controls and six stable entities. It supplied no supported direct active role facts for the bounded rules; the importer preserved that limitation.
@@ -48,7 +58,9 @@ The accepted native graph is `data.nodes` keyed by database node ID, `data.edges
 | `kind`, `properties` | Typed upstream relationship and original prerequisite/deny fields preserved |
 | Manifest collection time and boundaries | Provenance supplied separately because the API graph body lacks engine/collector scope metadata |
 
-Only known edge types receive upstream-derived semantics. Evaluation admits the smaller per-rule allowlist. Unsupported types remain visible with `UnsupportedRelationship`; ScubaTank does not create a generic control edge or interpret raw ACLs. BloodHound supplies the native relationship semantics. Scope, deny conditions, unresolved prerequisites and supported endpoint types still constrain evaluation.
+AD nodes must match the declared forest using their domain or domain SID. The forest root name is admitted by default; `scope.domains` explicitly maps additional forest domain names to domain SIDs. Conflicting or unmatched boundaries produce `ForestScopeMismatch` and exclude those nodes from correlations. Unknown node kinds are retained as unsupported evidence with an issue. Domain-prefixed well-known SIDs retain their domain namespace.
+
+Only known edge types receive upstream-derived semantics. Evaluation admits the smaller per-rule allowlist. Unsupported types remain visible with `UnsupportedRelationship`; ScubaTank does not create a generic control edge or interpret raw ACLs. BloodHound supplies the native relationship semantics. Supported edges without explicit denied or preconditions evidence report “qualifiers not available” and cannot establish a positive path. Approximate converted collector observations remain unsupported. Scope, deny conditions, unresolved prerequisites and supported endpoint types still constrain evaluation.
 
 ## Operator evidence and identity links
 
@@ -60,10 +72,14 @@ The Conditional Access record uses `evaluation_method: operator-reviewed-combine
 
 ## Input limits and validation
 
-Each file is limited to 16 MiB, 64 JSON levels and 200,000 JSON values. A manifest admits at most 32 files. Duplicate JSON keys, nonfinite numbers, duplicate native identities/edges, unknown versions, malformed pointers, missing endpoints, path traversal, absolute source paths, UNC inputs and URI inputs fail before assessment. No archive extraction or XML parsing is implemented. Source exclusions/errors remain in the bundle; reports can inspect them.
+Each file is limited to 16 MiB, 64 JSON levels and 1,000,000 JSON values, counted as the parser consumes them. A manifest admits at most 32 files. Duplicate JSON keys, nonfinite numbers, duplicate native identities/edges, unknown versions, malformed pointers, missing endpoints, path traversal, absolute source paths, UNC inputs and URI inputs fail before assessment. No archive extraction or XML parsing is implemented. Source exclusions/errors remain in the bundle; reports can inspect them.
 
-Explicit secret-bearing keys such as access tokens, password hashes, private keys and managed-password values are rejected before source observations are retained. This checks known field names, not every possible secret embedded in free text; authorized exports must remain credential-free. The importer hashes the same byte snapshot it parses, so a changed second file read cannot substitute unrelated provenance.
+Explicit secret-bearing keys such as access tokens, password hashes, private keys and managed-password values are rejected before source observations are retained. Key matches reject string values, while numeric and null values remain allowed. String values are also checked for PEM private keys, JWT-shaped tokens and 32-hex NT hash shapes. These checks cannot recognize every secret; authorized exports must remain credential-free. The importer hashes the same byte snapshot it parses, so a changed second file read cannot substitute unrelated provenance.
 
 Demo files contain invented identities and scenarios. They test producer-shaped parsing and bounded evaluation. ScubaGear's pinned official public sample was also parsed locally. BloodHound validation uses its pinned producer serialization and synthetic response; no live BloodHound export or actual enterprise authorization has been validated. The exact sources, file digests, licenses and these separate validation claims are in [source-pins.json](source-pins.json).
 
 The importer is offline Python code, tested here on Windows with Python 3.12. ScubaGear and BloodHound retain their own platform, licensing and collection requirements. Import capability does not promise that their live collectors run on every platform.
+
+## Draft tier-zero proposals
+
+`draft-supplemental` writes `proposals` for AD groups whose retained `isTierZero` property is true. Each record has `confirmed: false`; importing it records `UnconfirmedControlPlaneProposal` without creating an `ad_control_plane` fact. Operator confirmation is a separate reviewed, dated fact in `facts`; changing the proposal flag does not confirm it.

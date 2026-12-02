@@ -30,7 +30,7 @@ Only Fail and ReviewRequired findings contribute to the short remediation list. 
 
 ## Local output and display safety
 
-`write_reports(report, output_dir)` creates four fixed filenames:
+`write_reports(report, output_dir)` creates four fixed filenames after every destination passes a local `git check-ignore` query:
 
 | File | Purpose |
 | --- | --- |
@@ -47,7 +47,7 @@ The HTML uses no remote assets or fetches. Imported text is escaped with [Python
 
 CSV cells are quoted. Formula-leading text, including whitespace and full-width variants, receives a leading apostrophe. This changes display data, so JSON remains the machine-readable contract. Spreadsheet applications can change escaping when a CSV is edited and resaved; there is no universal defense across every application. See [OWASP's CSV injection guidance](https://community.owasp.org/attacks/CSV_Injection). Treat the generated file as a viewing export and use JSON for downstream processing.
 
-The report writer bounds JSON and CSV output to 32 MiB, HTML and Markdown output to 8 MiB, nesting to 40 levels, and individual strings to 20,000 characters. Rendering stops with an explicit error if repeated object labels would expand a small input beyond the output limit; reduce the assessment scope in that case. The HTML shows at most 500 evaluated findings, 100 grouped actions, 500 upstream findings, and 5,000 referenced evidence records. Evidence previews stop at 4,096 characters. Any shortened view says so; JSON and CSV preserve the complete accepted report. File contents do not select output paths. UNC and URI output paths are rejected before filesystem resolution, and existing symbolic links cannot redirect a report file outside the chosen directory. Imported observations remain local and can contain sensitive organizational configuration; normal output handling rules still apply.
+The report writer bounds JSON and CSV output to 32 MiB, HTML and Markdown output to 8 MiB, nesting to 40 levels, and individual strings to 20,000 characters. Rendering stops with an explicit error if repeated object labels would expand a small input beyond the output limit; reduce the assessment scope in that case. The HTML shows at most 500 evaluated findings, 100 grouped actions, 500 upstream findings, and 5,000 referenced evidence records. Evidence previews stop at 4,096 characters. Any shortened view says so; JSON and CSV preserve the complete accepted report. File contents do not select output paths. UNC and URI paths are rejected before filesystem resolution. The writer checks the original path and each ancestor for symbolic links or Windows junctions before resolving them. Outputs must be ignored by Git in this repository unless `--allow-tracked-output` is explicit. The override never permits links. POSIX files use mode `0600`; Windows permissions were not established by that mode setting. Imported observations remain local and can contain sensitive organizational configuration; normal output handling rules still apply.
 
 ## Validation
 
@@ -67,3 +67,11 @@ python tests/reporting_browser_smoke.py --report .build/demo/report.html
 ```
 
 This opt-in command does not install packages or browsers. It writes desktop and mobile screenshots and a browser/version/check ledger under `.build/reporting-smoke/`. The default command generates three fictional reporting fixtures; it is a report interaction test, not a producer-format conformance test. The `--report` form checks an existing report without replacing it.
+
+## Share-safe projection and Unknown results
+
+`report --share-safe` (PowerShell `Export-ScubaTankReport -ShareSafe`) writes a projection without raw evidence values, source observations, native properties, annotations, display labels, owners, exceptions or free-text descriptions. Required description fields use a fixed omission message, and property containers are empty. Stable object and relationship IDs, evidence pointers, source hashes, timestamps, versions and result states remain. This is disclosure minimization; those retained identifiers can still identify an environment. Inspect the output before sharing it.
+
+HTML and Markdown put “Why Unknown?” near the top, before remediation. For `ST.CORR.IDENTITY.003`, one candidate is produced for each supported AD user. Its path is a shortest supported membership route; `other_path_count` counts additional shortest routes to the selected control-plane groups within 12 edges. It excludes longer routes and cyclic walks. Missing relationship qualifiers remain Unknown with “qualifiers not available.”
+
+Above `MAX_CANDIDATES`, the first 5,000 sorted detailed candidates remain. The remainder is Unknown and summarized by rule, with `CandidateLimitExceeded` in run limitations and an explicit omitted count. The limit does not imply a passing result for unexpanded candidates.

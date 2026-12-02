@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import base64
+import binascii
 import re
 import uuid
 from datetime import datetime, timezone
@@ -11,11 +13,22 @@ from .evidence import (EvidenceError, confined_path, make_ref, pointer_escape,
                        read_json_with_hash, validate_bundle, validate_schema)
 
 ADAPTER_VERSION = '1.0.0'
+# Tested adapter contracts, not a claim of support for newer producer releases.
 SUPPORTED = {
     'scubagear': ('1.8.0', 'scubagear-consolidated-1.8.0'),
     'bloodhound-ce': ('9.7.1', 'bloodhound-cypher-9.7.1'),
     'operator-evidence': ('1.0.0', 'operator-evidence-1.0.0'),
 }
+ADAPTER_VERSIONS = tuple({'producer': producer, 'tested_version': version,
+                          'schema': schema, 'adapter_version': ADAPTER_VERSION}
+                         for producer, (version, schema) in SUPPORTED.items())
+
+
+def _unsupported_version(producer, actual):
+    tested = SUPPORTED[producer][0]
+    return EvidenceError(f'UnsupportedVersion: {producer} version {actual} is not supported; tested on {tested}')
+
+
 NODE_KINDS = {'User': 'ADUser', 'Group': 'ADGroup', 'Computer': 'ADComputer',
               'Domain': 'ADDomain', 'OU': 'ADOU', 'GPO': 'ADGPO',
               'AZUser': 'CloudUser', 'AZGroup': 'CloudGroup',
@@ -38,7 +51,25 @@ PRIVILEGED_ROLE_TEMPLATES = {'62e90394-69f5-4237-9190-012177145e10',
 SECRET_FIELDS = {'password', 'passwordhash', 'ntlmhash', 'nthash', 'unicodepwd',
                  'privatekey', 'access_token', 'accesstoken', 'refreshtoken',
                  'bearertoken', 'clientsecret', 'secrettext', 'managedpassword',
-                 'msdsmanagedpassword', 'authenticationtoken'}
+                 'msdsmanagedpassword', 'authenticationtoken', 'userpassword', 'unixpassword',
+                 'unicodepassword', 'sfupassword', 'msmcsadmpwd'}
+
+
+def _is_jwt_shaped(value):
+    # Headers can contain whitespace and need not have the common eyJ prefix.
+    # Decode only bounded header candidates; ordinary host names are not tokens.
+    pattern = r'(?<![A-Za-z0-9_-])([A-Za-z0-9_-]+)\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+(?![A-Za-z0-9_-])'
+    for match in re.finditer(pattern, value):
+        header = match.group(1)
+        if len(header) > 4096:
+            continue
+        try:
+            decoded = base64.urlsafe_b64decode(header + '=' * (-len(header) % 4))
+            if isinstance(json.loads(decoded.decode('utf-8')), dict):
+                return True
+        except (ValueError, UnicodeError, binascii.Error, RecursionError):
+            continue
+    return False
 
 
 def _reject_secret_fields(document):
@@ -49,11 +80,16 @@ def _reject_secret_fields(document):
         if isinstance(value, dict):
             for key, child in value.items():
                 normalized = re.sub(r'[^a-z0-9]', '', key.lower())
-                if normalized in SECRET_FIELDS:
+                if normalized in SECRET_FIELDS and isinstance(child, str):
                     raise EvidenceError('InvalidInput: secret-bearing field is forbidden; supply an authorized credential-free export')
                 pending.append(child)
         elif isinstance(value, list):
             pending.extend(value)
+        elif isinstance(value, str):
+            if (re.search(r'-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----', value)
+                    or _is_jwt_shaped(value)
+                    or re.search(r'(?<![A-Fa-f0-9])[A-Fa-f0-9]{32}(?![A-Fa-f0-9])', value)):
+                raise EvidenceError('InvalidInput: secret-shaped string is forbidden; supply an authorized credential-free export')
 
 
 def _object(value, description):
@@ -105,11 +141,13 @@ def _schedule_time(value):
 
 def entity_id(kind, boundary, native):
     """Namespace stable identifiers; names, email and UPN are display information."""
+    if kind == 'Unsupported':
+        return f'unsupported:{_string(boundary, "unsupported boundary").lower()}:{_string(native, "unsupported object ID")}'
     if kind.startswith('Cloud'):
         return f'cloud:{_uuid(boundary, "tenant boundary")}:{_uuid(native, "cloud object ID")}'
     boundary = _string(boundary, 'forest boundary').lower()
     native = _string(native, 'AD object ID')
-    if re.fullmatch(r'S-1-(?:\d+-)+\d+', native, re.IGNORECASE):
+    if re.fullmatch(r'(?:[A-Za-z0-9][A-Za-z0-9._-]*-)?S-1-(?:\d+-)+\d+', native, re.IGNORECASE):
         native = native.upper()
     else:
         native = _uuid(native, 'AD SID/object GUID')
@@ -142,7 +180,7 @@ class _Bundle:
     def entity(self, kind, boundary, native, label, properties, ref):
         identifier = entity_id(kind, boundary, native)
         record = {'id': identifier, 'kind': kind, 'boundary_id': boundary.lower(),
-                  'native_id': identifier.rsplit(':', 1)[1], 'label': label,
+                  'native_id': native if kind == 'Unsupported' else identifier.rsplit(':', 1)[1], 'label': label,
                   'properties': properties, 'evidence_refs': [ref]}
         previous = self.entities.get(identifier)
         if previous:
@@ -178,8 +216,10 @@ class _Bundle:
 
 def _scuba(bundle, source, document):
     metadata = _object(document.get('MetaData'), 'ScubaGear MetaData')
-    if metadata.get('Tool') != 'ScubaGear' or metadata.get('ToolVersion') != '1.8.0':
-        raise EvidenceError('UnsupportedVersion: ScubaGear native tool/version disagrees with manifest')
+    if metadata.get('Tool') != 'ScubaGear':
+        raise EvidenceError('InvalidInput: ScubaGear native tool disagrees with manifest')
+    if metadata.get('ToolVersion') != SUPPORTED['scubagear'][0]:
+        raise _unsupported_version('scubagear', metadata.get('ToolVersion'))
     tenant = _uuid(metadata.get('TenantId'), 'ScubaGear TenantId')
     if tenant != source['scope'].get('tenant_id'):
         raise EvidenceError('InvalidInput: ScubaGear tenant scope disagrees with manifest')
@@ -226,7 +266,7 @@ def _scuba(bundle, source, document):
         return
     _object(raw, 'ScubaGear Raw')
     if raw.get('module_version', '1.8.0') != '1.8.0':
-        raise EvidenceError('UnsupportedVersion: ScubaGear Raw module version disagrees')
+        raise _unsupported_version('scubagear', raw.get('module_version'))
     if 'timestamp_zulu' in raw and _time(raw['timestamp_zulu']) != _time(native_time):
         raise EvidenceError('InvalidInput: ScubaGear Raw timestamp disagrees with metadata')
     if 'report_uuid' in raw and _uuid(raw['report_uuid'], 'ScubaGear Raw report UUID') != _uuid(metadata['ReportUUID'], 'ScubaGear report UUID'):
@@ -251,6 +291,7 @@ def _scuba(bundle, source, document):
             raise EvidenceError('InvalidInput: ScubaGear service principal identity conflict')
         ref = bundle.observe(source, f'/Raw/privileged_service_principals/{pointer_escape(native)}', principal)
         bundle.entity('CloudServicePrincipal', tenant, native, principal.get('DisplayName', native), dict(principal), ref)
+    user_inventory = {_uuid(native, 'ScubaGear privileged user ID') for native in users}
     now = _time(native_time)
     for ri, role in enumerate(_list(raw.get('privileged_roles', []), 'ScubaGear privileged_roles')):
         _object(role, 'ScubaGear privileged role')
@@ -258,8 +299,18 @@ def _scuba(bundle, source, document):
             continue
         for ai, assignment in enumerate(_list(role.get('Assignments'), 'ScubaGear role assignments')):
             _object(assignment, 'ScubaGear role assignment')
+            # Every direct assignment needs a corresponding user inventory record,
+            # including eligible or non-root assignments that cannot establish a fact.
+            if assignment.get('MemberType') != 'Direct':
+                continue
+            ref = bundle.observe(source, f'/Raw/privileged_roles/{ri}/Assignments/{ai}', assignment)
+            principal = _uuid(assignment.get('PrincipalId'), 'ScubaGear role principal')
+            user_id = entity_id('CloudUser', tenant, principal)
+            if principal not in user_inventory:
+                bundle.issue('UnmatchedRolePrincipal', 'Direct privileged-role principal is absent from privileged_users; authority remains unknown.',
+                             source=source, entities=[user_id], refs=[ref])
             # Eligible and group-mediated schedules are not direct active user assignments.
-            if assignment.get('MemberType') != 'Direct' or assignment.get('AssignmentType') not in ('Assigned', 'Activated'):
+            if assignment.get('AssignmentType') not in ('Assigned', 'Activated'):
                 continue
             if assignment.get('DirectoryScopeId') != '/':
                 continue
@@ -277,6 +328,27 @@ def _scuba(bundle, source, document):
                 ref = bundle.observe(source, f'/Raw/privileged_roles/{ri}/Assignments/{ai}', assignment)
                 bundle.fact(source, user_id, 'active_privileged_role', True, ref, 'upstream-derived',
                             valid_from=start, valid_until=end)
+
+
+def _forest_scope_matches(scope, properties):
+    """Require an explicit declared domain or domain SID; never infer from labels."""
+    domains = {scope['forest_id'].lower()}
+    declared = scope.get('domains', {})
+    domains.update(name.lower() for name in declared)
+    domain_sids = {sid.upper() for sid in declared.values()}
+    domain = properties.get('domain')
+    sid = properties.get('domainsid')
+    # Contradictory native declarations fail closed, even if another field matches.
+    if domain is not None and (not isinstance(domain, str) or domain.lower() not in domains):
+        return False
+    if sid is not None and (not isinstance(sid, str) or (domain_sids and sid.upper() not in domain_sids)):
+        return False
+    if isinstance(domain, str) and domain.lower() in domains:
+        if isinstance(sid, str) and domain.lower() in {key.lower() for key in declared}:
+            expected = next(value for key, value in declared.items() if key.lower() == domain.lower())
+            return sid.upper() == expected.upper()
+        return True
+    return isinstance(sid, str) and sid.upper() in domain_sids
 
 
 def _bloodhound(bundle, source, document):
@@ -297,20 +369,21 @@ def _bloodhound(bundle, source, document):
     nodes = _object(graph.get('nodes'), 'BloodHound graph nodes')
     edges = _list(graph.get('edges'), 'BloodHound graph edges')
     db_ids, identities = {}, set()
+    approximate = bool(document.get('conversion'))
     for db_id, node in nodes.items():
         _string(db_id, 'BloodHound DB node ID')
         _object(node, 'BloodHound node')
         native = _string(node.get('objectId'), 'BloodHound stable objectId')
         native_kind = _string(node.get('kind'), 'BloodHound node kind')
-        kind = NODE_KINDS.get(native_kind)
-        if not kind:
-            raise EvidenceError(f'UnsupportedVersion: BloodHound node kind {native_kind} is outside this adapter')
+        kind = NODE_KINDS.get(native_kind, 'Unsupported')
         cloud = kind.startswith('Cloud')
+        if kind == 'Unsupported':
+            cloud = bool(source['scope'].get('tenant_id')) and (native_kind.startswith('AZ') or not source['scope'].get('forest_id'))
         boundary = source['scope'].get('tenant_id' if cloud else 'forest_id')
         if not boundary:
             raise EvidenceError('InvalidInput: BloodHound node lacks an explicit tenant/forest scope')
         properties = _object(node.get('properties', {}), 'BloodHound node properties')
-        if cloud and properties.get('tenantid') and str(properties['tenantid']).lower() != boundary.lower():
+        if cloud and kind != 'Unsupported' and properties.get('tenantid') and str(properties['tenantid']).lower() != boundary.lower():
             raise EvidenceError('InvalidInput: BloodHound node tenant scope disagrees with manifest')
         canonical = entity_id(kind, boundary, native)
         if canonical in identities:
@@ -318,11 +391,20 @@ def _bloodhound(bundle, source, document):
         identities.add(canonical)
         ref = bundle.observe(source, f'/data/nodes/{pointer_escape(db_id)}', node)
         props = dict(properties)
-        props.update({'bloodhound_kinds': node.get('kinds', [native_kind]),
+        props.update({'bloodhound_kind': native_kind,
+                      'bloodhound_kinds': node.get('kinds', [native_kind]),
                       'bloodhound_last_seen': node.get('lastSeen'),
-                      'bloodhound_is_tier_zero': node.get('isTierZero')})
+                      'bloodhound_is_tier_zero': node.get('isTierZero'),
+                      'isTierZero': node.get('isTierZero')})
+        excluded = kind == 'Unsupported' or (not cloud and not _forest_scope_matches(source['scope'], properties))
+        if excluded:
+            props['correlation_excluded'] = True
+            code = 'UnsupportedEntityKind' if kind == 'Unsupported' else 'ForestScopeMismatch'
+            bundle.issue(code, 'Node is retained as context and excluded from correlations: unsupported kind or unverified forest domain/domain SID.',
+                         source=source, entities=[canonical], refs=[ref])
+            source['completeness']['complete'] = False
         db_ids[db_id] = bundle.entity(kind, boundary, native, node.get('label', native), props, ref)
-        if 'enabled' in properties:
+        if 'enabled' in properties and not excluded:
             if not isinstance(properties['enabled'], bool):
                 raise EvidenceError('InvalidInput: BloodHound enabled property must be boolean')
             bundle.fact(source, canonical, 'enabled', properties['enabled'], ref)
@@ -337,11 +419,13 @@ def _bloodhound(bundle, source, document):
             raise EvidenceError('InvalidInput: BloodHound graph endpoint is absent from exported nodes')
         edge_type = _string(edge.get('kind'), 'BloodHound edge kind')
         ref = bundle.observe(source, f'/data/edges/{ei}', edge)
-        semantics = 'upstream-derived' if edge_type in SUPPORTED_EDGES else 'unsupported'
+        edge_properties = dict(_object(edge.get('properties', {}), 'BloodHound edge properties'))
+        excluded = any(bundle.entities[db_ids[edge[key]]]['properties'].get('correlation_excluded') for key in ('source', 'target'))
+        semantics = 'upstream-derived' if edge_type in SUPPORTED_EDGES and not excluded and not approximate and not edge_properties.get('approximate') and not edge_properties.get('collector_observation') else 'unsupported'
         bundle.data['edges'].append({'id': f"{source['source_id']}:{edge_id}",
             'source_id': db_ids[edge['source']], 'target_id': db_ids[edge['target']],
             'type': edge_type, 'semantics': semantics, 'semantics_version': 'bloodhound-ce/9.7.1',
-            'properties': dict(_object(edge.get('properties', {}), 'BloodHound edge properties')),
+            'properties': edge_properties,
             'evidence_refs': [ref]})
         if semantics == 'unsupported':
             bundle.issue('UnsupportedRelationship', f'{edge_type} is retained as context without authority semantics.',
@@ -351,9 +435,24 @@ def _bloodhound(bundle, source, document):
 def _supplemental(bundle, source, document):
     if document.get('schema_version') != '1.0.0':
         raise EvidenceError('UnsupportedVersion: operator evidence schema must be 1.0.0')
-    allowed = {'schema_version', 'entities', 'facts', 'identity_links', 'description'}
+    allowed = {'schema_version', 'entities', 'facts', 'identity_links', 'description', 'proposals'}
     if set(document) - allowed:
         raise EvidenceError('InvalidSchema: unexpected operator evidence property')
+    for pi, proposal in enumerate(_list(document.get('proposals', []), 'operator proposals')):
+        _object(proposal, 'operator proposal')
+        if (set(proposal) != {'subject_id', 'predicate', 'value', 'confirmed'}
+                or proposal['predicate'] != 'ad_control_plane' or proposal['value'] is not True
+                or proposal['confirmed'] is not False):
+            raise EvidenceError('InvalidSchema: draft proposals must be unconfirmed ad_control_plane suggestions; use reviewed facts for confirmation')
+        subject = proposal['subject_id']
+        if subject not in bundle.entities or bundle.entities[subject]['kind'] != 'ADGroup':
+            raise EvidenceError('InvalidInput: proposal subject must be an imported AD group')
+        entity = bundle.entities[subject]
+        if entity['boundary_id'] != source['scope'].get('forest_id'):
+            raise EvidenceError('InvalidInput: proposal subject is outside source scope')
+        ref = bundle.observe(source, f'/proposals/{pi}', proposal)
+        bundle.issue('UnconfirmedControlPlaneProposal', 'Tier-zero group proposal requires operator confirmation; ad_control_plane remains Unknown.',
+                     source=source, entities=[subject], refs=[ref])
     for ei, entity in enumerate(_list(document.get('entities', []), 'operator entities')):
         _object(entity, 'operator entity')
         if set(entity) != {'kind', 'boundary_id', 'native_id', 'label', 'properties'}:
@@ -498,7 +597,7 @@ def import_manifest(manifest_path: str | Path) -> dict:
         source_ids.add(source_id)
         expected_version, expected_schema = SUPPORTED[source['producer']]
         if source['producer_version'] != expected_version or source['producer_schema'] != expected_schema:
-            raise EvidenceError(f'UnsupportedVersion: {source["producer"]} requires {expected_version} / {expected_schema}')
+            raise _unsupported_version(source['producer'], source['producer_version'])
         path = confined_path(manifest_path.parent, source['path'])
         if path in source_paths:
             raise EvidenceError('InvalidInput: duplicate manifest evidence path')

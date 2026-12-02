@@ -160,7 +160,7 @@ class ImporterTests(unittest.TestCase):
 
     def test_json_record_count_bounded(self):
         path = self.root / 'bad.json'
-        path.write_text('[' + ','.join(['0'] * 200_001) + ']', encoding='utf-8')
+        path.write_text('[' + ','.join(['0'] * 1_000_001) + ']', encoding='utf-8')
         with self.assertRaisesRegex(EvidenceError, 'record'):
             read_json(path)
 
